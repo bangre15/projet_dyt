@@ -1,0 +1,366 @@
+{% load static %}
+{% load tailwind_cli %}
+
+<!DOCTYPE html><html lang="fr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Administration CRUD — D.Y.T COMPANY</title>
+  <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@500;600;700&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+  {% tailwind_css %}
+</head>
+<body class="bg-surface-container-low text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Header Administration -->
+    <header class="sticky top-0 z-40 bg-brand-black text-inverse-on-surface border-b border-on-surface-variant">
+      <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+            <rect width="36" height="36" rx="6" fill="#ED1C24"></rect>
+            <path d="M8 10H15.5C20.2 10 23.5 13.1 23.5 18C23.5 22.9 20.2 26 15.5 26H8V10ZM12 13.5V22.5H15.2C18.1 22.5 19.6 20.7 19.6 18C19.6 15.3 18.1 13.5 15.2 13.5H12Z" fill="#FFFFFF"></path>
+            <rect x="25" y="10" width="3.5" height="16" fill="#111111"></rect>
+          </svg>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-md text-brand-white leading-none" data-design-text-token="title-md">D.Y.T COMPANY</span>
+            <span class="font-label text-label-sm text-surface-container" data-design-text-token="label-sm">Administration Catalogue</span>
+          </div>
+        </div>
+
+        <nav aria-label="Navigation administration" class="hidden md:flex items-center gap-gutter-lg">
+          <a href="#produits" class="font-label text-label-lg text-brand-white border-b-2 border-brand-red pb-gutter-xs" data-design-text-token="label-lg">Produits</a>
+          <a href="#produits" class="font-label text-label-lg text-surface-container hover:text-brand-white pb-gutter-xs" data-design-text-token="label-lg">Catégories</a>
+          <a href="#produits" class="font-label text-label-lg text-surface-container hover:text-brand-white pb-gutter-xs" data-design-text-token="label-lg">Demandes clients</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm">
+          <a href="/accueil/" class="inline-flex items-center gap-gutter-xs bg-surface text-on-surface px-gutter-md py-gutter-xs rounded font-label text-label-sm hover:bg-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">storefront</span>
+            <span data-design-text-token="label-sm">Voir la vitrine</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="top" class="flex-1">
+
+      <!-- En-tête de gestion + Action Créer -->
+      <section class="bg-surface border-b border-outline-variant">
+        <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin py-gutter-xl flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <h1 class="font-display text-headline-lg-mobile lg:text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">
+              Gestion des produits (CRUD)
+            </h1>
+            <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+              Ajoutez, modifiez, mettez à jour la disponibilité ou supprimez les articles du catalogue Django.
+            </p>
+          </div>
+          <button type="button" onclick="openModal()" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="self-start sm:self-center inline-flex items-center gap-gutter-sm bg-primary text-on-primary px-gutter-lg py-gutter-sm rounded font-label text-label-lg hover:bg-brand-black transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+            <span data-design-text-token="label-lg">Ajouter un produit</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- KPIs -->
+      <section class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin pt-gutter-xl pb-gutter-md">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md items-stretch">
+          <article class="bg-surface border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-xs h-full">
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Total catalogue</span>
+            <p id="kpi-total" class="font-display text-headline-lg-mobile lg:text-headline-lg text-on-surface tabular-nums" data-design-text-token="headline-lg">6</p>
+          </article>
+
+          <article class="bg-surface border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-xs h-full">
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">En stock</span>
+            <p id="kpi-stock" class="font-display text-headline-lg-mobile lg:text-headline-lg text-success tabular-nums" data-design-text-token="headline-lg">5</p>
+          </article>
+
+          <article class="bg-surface border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-xs h-full">
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Sur commande</span>
+            <p id="kpi-order" class="font-display text-headline-lg-mobile lg:text-headline-lg text-warning tabular-nums" data-design-text-token="headline-lg">1</p>
+          </article>
+
+          <article class="bg-surface border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-xs h-full">
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Prix sur demande</span>
+            <p id="kpi-quote" class="font-display text-headline-lg-mobile lg:text-headline-lg text-primary tabular-nums" data-design-text-token="headline-lg">1</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Barre de recherche / filtres + Tableau CRUD -->
+      <section id="produits" class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin py-gutter-md pb-section">
+        <div class="bg-surface border border-outline-variant rounded-md overflow-hidden">
+
+          <!-- Barre de filtres -->
+          <div class="p-gutter-lg border-b border-outline-variant flex flex-col lg:flex-row lg:items-center justify-between gap-gutter-md">
+            <div class="flex flex-wrap items-center gap-gutter-sm flex-1">
+              <input id="admin-search" type="search" aria-label="Rechercher par nom ou référence" placeholder="Rechercher par nom ou SKU..." oninput="filterTable()" class="w-full sm:w-64 bg-surface border border-outline-variant rounded px-gutter-md py-gutter-xs font-body text-body-md text-on-surface focus:border-primary focus:ring-0">
+              <select id="admin-cat-filter" onchange="filterTable()" aria-label="Filtrer par catégorie" class="bg-surface border border-outline-variant rounded px-gutter-sm py-gutter-xs font-body text-body-md text-on-surface focus:border-primary focus:ring-0">
+                <option value="all">Toutes catégories</option>
+                <option value="Téléphones">Téléphones</option>
+                <option value="Informatique">Informatique</option>
+                <option value="Automobile">Automobile</option>
+                <option value="Friperie">Friperie</option>
+                <option value="Électronique">Électronique</option>
+                <option value="Maison">Maison</option>
+              </select>
+              <select id="admin-avail-filter" onchange="filterTable()" aria-label="Filtrer par disponibilité" class="bg-surface border border-outline-variant rounded px-gutter-sm py-gutter-xs font-body text-body-md text-on-surface focus:border-primary focus:ring-0">
+                <option value="all">Toutes disponibilités</option>
+                <option value="En stock">En stock</option>
+                <option value="Sur commande">Sur commande</option>
+                <option value="Indisponible">Indisponible</option>
+              </select>
+            </div>
+            <span id="table-count" class="font-label text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">6 produits affichés</span>
+          </div>
+
+          <!-- Tableau -->
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-surface-container-low border-b border-outline-variant">
+                  <th class="px-gutter-lg py-gutter-sm font-label text-label-sm text-on-surface-variant">Produit &amp; Réf.</th>
+                  <th class="px-gutter-lg py-gutter-sm font-label text-label-sm text-on-surface-variant">Catégorie</th>
+                  <th class="px-gutter-lg py-gutter-sm font-label text-label-sm text-on-surface-variant">État</th>
+                  <th class="px-gutter-lg py-gutter-sm font-label text-label-sm text-on-surface-variant">Tarif</th>
+                  <th class="px-gutter-lg py-gutter-sm font-label text-label-sm text-on-surface-variant">Disponibilité</th>
+                  <th class="px-gutter-lg py-gutter-sm font-label text-label-sm text-on-surface-variant text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="admin-tbody" class="divide-y divide-outline-variant">
+                <!-- Lignes générées / gérées par JS -->
+              </tbody>
+            </table>
+          </div>
+
+          <div id="admin-empty" class="hidden p-gutter-xl text-center flex flex-col items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-display-lg text-on-surface-variant" aria-hidden="true">inventory_2</span>
+            <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Aucun produit ne correspond à votre filtre.</p>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+  </div>
+
+  <!-- Modale Ajouter / Modifier un produit -->
+  <div id="product-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" class="hidden fixed inset-0 z-50 bg-brand-black/60 flex items-center justify-center p-gutter-md">
+    <div class="bg-surface border border-outline-variant rounded-md w-full max-w-lg p-gutter-lg flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between border-b border-outline-variant pb-gutter-sm">
+        <h2 id="modal-title" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Ajouter un produit</h2>
+        <button type="button" onclick="closeModal()" aria-label="Fermer la fenêtre" class="w-8 h-8 rounded inline-flex items-center justify-center text-on-surface hover:bg-surface-container">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <form id="product-form" onsubmit="event.preventDefault(); saveProduct();" class="flex flex-col gap-gutter-md">
+        <input type="hidden" id="edit-index" value="-1">
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
+          <div class="sm:col-span-2 flex flex-col gap-gutter-xs">
+            <label for="prod-name" class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Nom du produit *</label>
+            <input id="prod-name" type="text" required placeholder="Ex : iPhone 14 Pro 256 Go" class="w-full bg-surface border border-outline-variant rounded px-gutter-sm py-gutter-xs font-body text-body-md text-on-surface focus:border-primary focus:ring-0">
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="prod-sku" class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Référence *</label>
+            <input id="prod-sku" type="text" required placeholder="DYT-TEL-01" class="w-full bg-surface border border-outline-variant rounded px-gutter-sm py-gutter-xs font-mono text-mono-sm text-on-surface focus:border-primary focus:ring-0">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="prod-cat" class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Catégorie</label>
+            <select id="prod-cat" class="w-full bg-surface border border-outline-variant rounded px-gutter-sm py-gutter-xs font-body text-body-md text-on-surface focus:border-primary focus:ring-0">
+              <option value="Téléphones">Téléphones</option>
+              <option value="Informatique">Informatique</option>
+              <option value="Automobile">Automobile</option>
+              <option value="Friperie">Friperie</option>
+              <option value="Électronique">Électronique</option>
+              <option value="Maison">Maison</option>
+            </select>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="prod-cond" class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">État</label>
+            <select id="prod-cond" class="w-full bg-surface border border-outline-variant rounded px-gutter-sm py-gutter-xs font-body text-body-md text-on-surface focus:border-primary focus:ring-0">
+              <option value="Neuf">Neuf</option>
+              <option value="Occasion">Occasion</option>
+            </select>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="prod-avail" class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Disponibilité</label>
+            <select id="prod-avail" class="w-full bg-surface border border-outline-variant rounded px-gutter-sm py-gutter-xs font-body text-body-md text-on-surface focus:border-primary focus:ring-0">
+              <option value="En stock">En stock</option>
+              <option value="Sur commande">Sur commande</option>
+              <option value="Indisponible">Indisponible</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="prod-price" class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Prix en FCFA (laisser vide pour « Prix sur demande »)</label>
+          <input id="prod-price" type="number" min="0" step="500" placeholder="Ex : 420000" class="w-full bg-surface border border-outline-variant rounded px-gutter-sm py-gutter-xs font-body text-body-md text-on-surface focus:border-primary focus:ring-0">
+        </div>
+
+        <div class="flex items-center justify-end gap-gutter-sm pt-gutter-sm border-t border-outline-variant">
+          <button type="button" onclick="closeModal()" class="px-gutter-md py-gutter-xs rounded border border-outline-variant bg-surface text-on-surface font-label text-label-lg hover:bg-surface-container-low">
+            Annuler
+          </button>
+          <button type="submit" class="px-gutter-lg py-gutter-xs rounded bg-primary text-on-primary font-label text-label-lg hover:bg-brand-black transition-colors duration-state-change">
+            Enregistrer
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast feedback -->
+  <div id="admin-toast" role="status" aria-live="polite" class="hidden fixed bottom-gutter-lg right-gutter-lg z-50 bg-brand-black text-brand-white px-gutter-lg py-gutter-sm rounded border border-on-surface-variant font-label text-label-lg">
+    Modification enregistrée.
+  </div>
+
+  <script data-stitch-original-script="05723f57ec486378===../../images/prod_iphone_14.jpg|||5855ce5bc6c34645===../../images/prod_laptop_pro.jpg|||7b02526a298b87e3===../../images/prod_tv_4k.jpg|||094f697c5c67e3f3===../../images/prod_suv_car.jpg|||f61ef6fba489fdaf===../../images/prod_fridge_home.jpg|||5f75bcda42932212===../../images/prod_thrift_bundle.jpg|||3a152f0ce24c0602===../../images/hero_import_export.jpg">
+    (function () {
+      var products = [
+        { name: 'iPhone 14 Pro 256 Go', sku: 'DYT-TEL-014', cat: 'Téléphones', cond: 'Occasion', price: 420000, avail: 'En stock', img: 'https://lh3.googleusercontent.com/aida/ALJJyrCqtYbN7N7zxsi-3rMXaoIKR1c4kuvtUiWa90gbj_ZYQ0diDixufhyE50FKe7w2T5eZWxVm3aZsvd8fkgKG-KfGs_BvlJKSjG8OSoUVFr9kH8hUvD6Ohm5mTfbxUjDxtkcqspfsWXCeiLkPT6yu8Jji1-e9KMZ4aVL8rNYtSwb-VgcV3kgrc9diwVMmALLTGNNtFJ-koglLa3hL_lh-r0R_cQwo7Ja1sdy6IOHCjQn4FCAUCnUabWFQHg' },
+        { name: 'PC Portable Pro 14" i7', sku: 'DYT-INF-052', cat: 'Informatique', cond: 'Neuf', price: 385000, avail: 'En stock', img: 'https://lh3.googleusercontent.com/aida/ALJJyrCz-PKS-c5HM_PyoVY6uxalTJjmHXIHnUIcd41hA3oby-d0KXK88fjMX-NuR1EUrKCP9WkUEZtROe7ncMwAmJIVkYQojIP4Cha_wRtzsz965u3vHKsFtQ9LGzFHAIhlRyuzQMZHhpRJAhu-Q1fpy1UDch0C2m_fiKXoMhpAUfUD2gODqNcx8i1MGGwxo7ECvsg48P0riPWeLTgHsBqBvXqBgDxBy2sCosjBmXXyVWbG2Xl4S37KikDyZw' },
+        { name: 'Smart TV UHD 4K 55"', sku: 'DYT-ELE-088', cat: 'Électronique', cond: 'Neuf', price: 265000, avail: 'En stock', img: 'https://lh3.googleusercontent.com/aida/ALJJyrDTf6kO1LTNY8ZR7nYPj2zLSArT6PtbOc3uW1xeZiGN-bvU093-BovDyGKbtw4q7vtSUX-hTHER1uTwh7Vft57bSxXw9djld6jlBFfBXdN--wy_rQgq1ebUjP2iQpCmWBTjXhAMRdVkaEkmVAFHDgpXHoL2edZ9m4zUslBU8NJkWHzDqVNim0zqjdS6vbEu6gYWb0wrVTgqt7OpSai3iqltbgT2BxFoMNvak9ELTBQmypjbF_M' },
+        { name: 'SUV Hybride 2021 — 48 000 km', sku: 'DYT-AUT-009', cat: 'Automobile', cond: 'Occasion', price: null, avail: 'Sur commande', img: 'https://lh3.googleusercontent.com/aida/ALJJyrAy2qurdD4YGr5lw-B-fxzpXrsG5M_7V7MpHFtsvnOk7qCthIbPChiS9a8uozDhiDftfEBQ7J3dQ_uVrQNJo1CG5PsPgY62na0Fk8HSqBTHwq4hvRSZSZgLoTROx2UbbKvsIv53qtiW4kvuc5n1in9gxJt0DuyYDgBK-NkgGzL6T8I44rvzTT1CCtaBydEeLcLDwMOVmEK9Ml8toR4I65orh6_7auovp1_vD04ww2FW2tNKNh5X8g' },
+        { name: 'Réfrigérateur Combiné Inox 420 L', sku: 'DYT-ELE-104', cat: 'Électronique', cond: 'Neuf', price: 340000, avail: 'En stock', img: 'https://lh3.googleusercontent.com/aida/ALJJyrD5iZj6GjeChilfhEHWDP6zVRb5J4BNNAOGmGcr6tZHBxGQv5KW_yPU-B3og647V-dCxbZBxcofT5Onn2t6Rq9hWz8HzkoLy3mJKHBTgQM6LcW_QVvx9GpAk3GTuxLLNfOSeJZiyGuq9IoKglNWo923qPr7D-l3LLtnQNtvHCuWcrBQuOD-qnYkry_wzq5mbJLS8AE-LJ6jFkF7kl0hIyF7L2yW8XgtdbIVZZBlbzo5_5eHW6F9b5BzrMQ' },
+        { name: 'Ballot Vestes & Jeans Triés (25 kg)', sku: 'DYT-FRI-031', cat: 'Friperie', cond: 'Occasion', price: 95000, avail: 'En stock', img: 'https://lh3.googleusercontent.com/aida/ALJJyrDJ_ELoE60ceDTRpYgVBoH4PFDyPRIrBs4QC72VGf26f7dCIzq_z272xzxAODvCW5b1rMeQr8poWNgl2Jf-M54CfDi5mrG5vyPXSB3gjOBC6dYPr-OzZ4KUtieOg66gjcxU0zxT6P0O1CXezVDyYijw4uWaKROV_3k4fR0kj2XRyojQxwp2AvsKmmBgyuDTCRxQAK1OTd0gZOU8XWhGdnyrnFpnEtDYp_D2sOSkPDNlOgqJZ72fUIo4uZ7Mew' }
+      ];
+
+      function formatPrice(val) {
+        if (val === null || val === '' || isNaN(val)) return '<span class="font-label text-label-lg text-primary">Prix sur demande</span>';
+        return '<span class="font-headline text-title-md text-on-surface tabular-nums">' + Number(val).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' FCFA</span>';
+      }
+
+      function availBadge(status) {
+        if (status === 'En stock') return '<span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">En stock</span>';
+        if (status === 'Sur commande') return '<span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">Sur commande</span>';
+        return '<span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-error-container text-on-error-container font-label text-label-sm">Indisponible</span>';
+      }
+
+      function showToast(msg) {
+        var t = document.getElementById('admin-toast');
+        t.textContent = msg;
+        t.classList.remove('hidden');
+        clearTimeout(window._adminToastTimer);
+        window._adminToastTimer = setTimeout(function () { t.classList.add('hidden'); }, 2400);
+      }
+
+      function updateKPIs() {
+        document.getElementById('kpi-total').textContent = products.length;
+        document.getElementById('kpi-stock').textContent = products.filter(function (p) { return p.avail === 'En stock'; }).length;
+        document.getElementById('kpi-order').textContent = products.filter(function (p) { return p.avail === 'Sur commande'; }).length;
+        document.getElementById('kpi-quote').textContent = products.filter(function (p) { return p.price === null; }).length;
+      }
+
+      window.filterTable = function () {
+        var q = (document.getElementById('admin-search').value || '').trim().toLowerCase();
+        var cat = document.getElementById('admin-cat-filter').value;
+        var avail = document.getElementById('admin-avail-filter').value;
+        var tbody = document.getElementById('admin-tbody');
+        tbody.innerHTML = '';
+
+        var visible = 0;
+        products.forEach(function (p, idx) {
+          var matchQ = !q || p.name.toLowerCase().indexOf(q) !== -1 || p.sku.toLowerCase().indexOf(q) !== -1;
+          var matchCat = cat === 'all' || p.cat === cat;
+          var matchAvail = avail === 'all' || p.avail === avail;
+          if (!matchQ || !matchCat || !matchAvail) return;
+          visible += 1;
+
+          var tr = document.createElement('tr');
+          tr.className = 'hover:bg-surface-container-low transition-colors duration-state-change';
+          tr.innerHTML =
+            '<td class="px-gutter-lg py-gutter-md">' +
+              '<div class="flex items-center gap-gutter-sm">' +
+                '<img src="' + p.img + '" alt="' + p.name + '" class="w-12 h-12 rounded object-cover border border-outline-variant shrink-0" />' +
+                '<div class="flex flex-col">' +
+                  '<span class="font-title text-title-md text-on-surface">' + p.name + '</span>' +
+                  '<span class="font-mono text-mono-sm text-on-surface-variant">' + p.sku + '</span>' +
+                '</div>' +
+              '</div>' +
+            '</td>' +
+            '<td class="px-gutter-lg py-gutter-md font-body text-body-md text-on-surface">' + p.cat + '</td>' +
+            '<td class="px-gutter-lg py-gutter-md font-body text-body-md text-on-surface-variant">' + p.cond + '</td>' +
+            '<td class="px-gutter-lg py-gutter-md">' + formatPrice(p.price) + '</td>' +
+            '<td class="px-gutter-lg py-gutter-md">' + availBadge(p.avail) + '</td>' +
+            '<td class="px-gutter-lg py-gutter-md text-right">' +
+              '<div class="inline-flex items-center gap-gutter-sm">' +
+                '<button type="button" onclick="openModal(' + idx + ')" class="font-label text-label-sm text-on-surface hover:text-primary px-gutter-sm py-gutter-xs rounded border border-outline-variant">Modifier</button>' +
+                '<button type="button" onclick="deleteProduct(' + idx + ')" class="font-label text-label-sm text-error hover:underline px-gutter-xs py-gutter-xs">Supprimer</button>' +
+              '</div>' +
+            '</td>';
+          tbody.appendChild(tr);
+        });
+
+        document.getElementById('table-count').textContent = visible + ' produit' + (visible > 1 ? 's' : '') + ' affiché' + (visible > 1 ? 's' : '');
+        var emptyBox = document.getElementById('admin-empty');
+        if (visible === 0) emptyBox.classList.remove('hidden');
+        else emptyBox.classList.add('hidden');
+        updateKPIs();
+      };
+
+      window.openModal = function (idx) {
+        var modal = document.getElementById('product-modal');
+        var title = document.getElementById('modal-title');
+        if (typeof idx === 'number' && products[idx]) {
+          var p = products[idx];
+          document.getElementById('edit-index').value = idx;
+          title.textContent = 'Modifier le produit';
+          document.getElementById('prod-name').value = p.name;
+          document.getElementById('prod-sku').value = p.sku;
+          document.getElementById('prod-cat').value = p.cat;
+          document.getElementById('prod-cond').value = p.cond;
+          document.getElementById('prod-avail').value = p.avail;
+          document.getElementById('prod-price').value = p.price !== null ? p.price : '';
+        } else {
+          document.getElementById('edit-index').value = -1;
+          title.textContent = 'Ajouter un produit';
+          document.getElementById('product-form').reset();
+        }
+        modal.classList.remove('hidden');
+      };
+
+      window.closeModal = function () {
+        document.getElementById('product-modal').classList.add('hidden');
+      };
+
+      window.saveProduct = function () {
+        var idx = parseInt(document.getElementById('edit-index').value, 10);
+        var priceRaw = document.getElementById('prod-price').value.trim();
+        var item = {
+          name: document.getElementById('prod-name').value.trim(),
+          sku: document.getElementById('prod-sku').value.trim().toUpperCase(),
+          cat: document.getElementById('prod-cat').value,
+          cond: document.getElementById('prod-cond').value,
+          avail: document.getElementById('prod-avail').value,
+          price: priceRaw === '' ? null : Number(priceRaw),
+          img: idx >= 0 && products[idx] ? products[idx].img : 'https://lh3.googleusercontent.com/aida/ALJJyrAjCsvE1DW2NsfBYdRNv3Ev2T5D6oHk14LFJlZyn1_T5Rt8648f2xX4jhg9YKj7xaRViFMWLPAcujmWMAPHAZuE-djuBVWaT4zwIKPduuOwjv-s-Wdm87s0IyYn13_dyJzvR0P81urL_RPW6gfufc263QNRs2b1syq-xhIYB6xBvRlDntQzbftPPtACmsOEC9tqmOZuj5kF6wOoOK-ATOaT9ewAd1DsAlzaSwbrKKNetDj06Mgp3U0g9ZRvqtc'
+        };
+        if (idx >= 0 && products[idx]) {
+          products[idx] = item;
+          showToast('Produit mis à jour.');
+        } else {
+          products.unshift(item);
+          showToast('Nouveau produit ajouté.');
+        }
+        closeModal();
+        filterTable();
+      };
+
+      window.deleteProduct = function (idx) {
+        var removed = products.splice(idx, 1);
+        filterTable();
+        if (removed[0]) showToast(removed[0].name + ' supprimé.');
+      };
+
+      filterTable();
+    })();
+  </script>
+
+
+</body></html>

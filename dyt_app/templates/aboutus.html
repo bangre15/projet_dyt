@@ -1,0 +1,137 @@
+{% extends 'base.html'%}
+
+{% load static %}
+
+{% block BodyContent %}
+
+    <main id="top" class="flex-1 bg-surface">
+
+      <!-- En-tête À propos -->
+      <section id="apropos" class="bg-surface-container-low border-b border-outline-variant">
+        <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin py-gutter-xl lg:py-section flex flex-col gap-gutter-md">
+          <nav aria-label="Fil d'Ariane" class="flex items-center gap-gutter-xs font-label text-label-sm text-on-surface-variant">
+            <a href="#top" class="hover:text-on-surface">Accueil</a>
+            <span aria-hidden="true">/</span>
+            <span class="text-on-surface" data-design-text-token="label-sm">À propos</span>
+          </nav>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+            <div class="lg:col-span-6 flex flex-col gap-gutter-md">
+              <h1 class="font-display text-display-lg-mobile lg:text-display-lg text-on-surface text-balance" data-design-text-token="display-lg">
+                À propos de D.Y.T COMPANY
+              </h1>
+              <p class="font-body text-body-lg text-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-lg">
+                D.Y.T COMPANY est une entreprise commerciale spécialisée dans la vente de marchandises multi-catégories et l'accompagnement en import-export pour particuliers, boutiques et professionnels.
+              </p>
+              <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
+                <a href="https://wa.me/0000000000" class="inline-flex items-center gap-gutter-sm bg-primary text-on-primary px-gutter-lg py-gutter-sm rounded font-label text-label-lg hover:bg-brand-black transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat</span>
+                  <span data-design-text-token="label-lg">Échanger avec l'équipe</span>
+                </a>
+                <a href="#fonctionnement" class="inline-flex items-center gap-gutter-sm bg-surface text-on-surface border border-outline-variant px-gutter-lg py-gutter-sm rounded font-label text-label-lg hover:bg-surface-container transition-colors duration-state-change">
+                  <span data-design-text-token="label-lg">Notre fonctionnement</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="lg:col-span-6">
+              <div class="rounded-md overflow-hidden border border-outline-variant bg-surface">
+                <img src="{% static 'images/Sourcing.jpg' %}" alt="Activités logistiques et import-export de D.Y.T COMPANY" class="w-full h-72 lg:h-80 object-cover">
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Chiffres clés & Engagements -->
+      <section id="activites" class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin py-section">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md items-stretch">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container-low border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-xs h-full">
+            <span class="font-display text-headline-lg-mobile lg:text-headline-lg text-primary tabular-nums" data-design-text-token="headline-lg">7+</span>
+            <h2 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Familles de produits</h2>
+            <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Téléphonie, informatique, auto, friperie, électronique, maison et divers.</p>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container-low border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-xs h-full">
+            <span class="font-display text-headline-lg-mobile lg:text-headline-lg text-primary tabular-nums" data-design-text-token="headline-lg">100 %</span>
+            <h2 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Articles vérifiés</h2>
+            <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Contrôle visuel et technique sur chaque article neuf ou d'occasion.</p>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container-low border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-xs h-full">
+            <span class="font-display text-headline-lg-mobile lg:text-headline-lg text-primary tabular-nums" data-design-text-token="headline-lg">0</span>
+            <h2 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Paiement en ligne imposé</h2>
+            <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Vous transmettez votre demande, nous confirmons avant règlement.</p>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container-low border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-xs h-full">
+            <span class="font-display text-headline-lg-mobile lg:text-headline-lg text-primary tabular-nums" data-design-text-token="headline-lg">24 h</span>
+            <h2 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Réponse sur devis</h2>
+            <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Réponse rapide par WhatsApp ou e-mail pour les articles sur demande.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Fonctionnement d'une demande -->
+      <section id="fonctionnement" class="bg-surface-container-low py-section border-y border-outline-variant">
+        <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin flex flex-col gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs max-w-2xl">
+            <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface" data-design-text-token="headline-lg">Comment commander chez D.Y.T COMPANY</h2>
+            <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Un parcours simple, sans création de compte, pensé pour la clarté et la confiance.</p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter-md items-stretch">
+            <article class="bg-surface border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-sm h-full">
+              <span class="material-symbols-outlined text-headline-md text-primary" aria-hidden="true">inventory_2</span>
+              <h3 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">1. Choisissez vos articles</h3>
+              <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Parcourez le catalogue ou demandez un produit spécifique en import-export.</p>
+            </article>
+
+            <article class="bg-surface border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-sm h-full">
+              <span class="material-symbols-outlined text-headline-md text-primary" aria-hidden="true">shopping_cart</span>
+              <h3 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">2. Remplissez le panier</h3>
+              <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Ajustez les quantités sans créer de compte client ni saisir de carte bancaire.</p>
+            </article>
+
+            <article class="bg-surface border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-sm h-full">
+              <span class="material-symbols-outlined text-headline-md text-primary" aria-hidden="true">chat</span>
+              <h3 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">3. Envoyez la demande</h3>
+              <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Transmettez le récapitulatif prérempli directement sur WhatsApp ou par e-mail.</p>
+            </article>
+
+            <article class="bg-surface border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-sm h-full">
+              <span class="material-symbols-outlined text-headline-md text-primary" aria-hidden="true">local_shipping</span>
+              <h3 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">4. Retrait ou livraison</h3>
+              <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Nous confirmons le stock et organisons la remise en main propre ou l'expédition.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Appel à l'action Contact -->
+      <section id="contact-rapide" class="bg-surface py-section">
+        <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin">
+          <div class="bg-brand-black text-inverse-on-surface rounded-lg p-gutter-xl lg:p-section flex flex-col lg:flex-row items-start lg:items-center justify-between gap-gutter-xl">
+            <div class="flex flex-col gap-gutter-sm max-w-2xl">
+              <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-brand-white text-balance" data-design-text-token="headline-lg">Discutons de votre prochain achat ou arrivage</h2>
+              <p class="font-body text-body-lg text-surface-container text-pretty" data-design-text-token="body-lg">
+                Notre équipe est disponible du lundi au samedi pour répondre à vos questions, établir un devis import-export ou réserver un article en stock.
+              </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-gutter-md shrink-0">
+              <a href="https://wa.me/0000000000" class="inline-flex items-center gap-gutter-sm bg-primary text-on-primary px-gutter-lg py-gutter-sm rounded font-label text-label-lg hover:bg-brand-red transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">chat</span>
+                <span data-design-text-token="label-lg">Écrire sur WhatsApp</span>
+              </a>
+              <a href="mailto:contact@dyt-company.com" class="inline-flex items-center gap-gutter-sm bg-brand-white text-brand-black px-gutter-lg py-gutter-sm rounded font-label text-label-lg hover:bg-surface-container transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">mail</span>
+                <span data-design-text-token="label-lg">Envoyer un e-mail</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+{% endblock %}

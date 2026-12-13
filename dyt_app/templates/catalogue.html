@@ -1,0 +1,374 @@
+{% extends 'base.html'%}
+
+{% load static %}
+
+{% block BodyContent %}
+
+<main id="top" class="flex-1 bg-surface-container-low">
+
+      <!-- En-tête du Catalogue -->
+      <section id="catalogue" class="bg-surface border-b border-outline-variant">
+        <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin py-gutter-xl flex flex-col gap-gutter-md">
+          <nav aria-label="Fil d'Ariane" class="flex items-center gap-gutter-xs font-label text-label-sm text-on-surface-variant">
+            <a href="#top" class="hover:text-on-surface">Accueil</a>
+            <span aria-hidden="true">/</span>
+            <span class="text-on-surface" data-design-text-token="label-sm">Catalogue</span>
+          </nav>
+
+          <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <h1 class="font-display text-headline-lg-mobile lg:text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">
+                Catalogue des produits et services
+              </h1>
+              <p class="font-body text-body-lg text-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-lg">
+                Parcourez nos arrivages disponibles en stock, sur commande ou via notre service d'import-export.
+              </p>
+            </div>
+
+            <button type="button" id="toggle-filters-btn" onclick="toggleMobileFilters()" class="lg:hidden self-start inline-flex items-center gap-gutter-xs bg-surface border border-outline-variant px-gutter-md py-gutter-sm rounded font-label text-label-lg text-on-surface">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">tune</span>
+              <span data-design-text-token="label-lg">Filtres</span>
+            </button>
+          </div>
+
+          <!-- Raccourcis catégories -->
+          <div class="flex flex-wrap items-center gap-gutter-xs pt-gutter-xs" role="group" aria-label="Catégories rapides">
+            <button type="button" onclick="setCategoryPill('all', this)" class="cat-pill px-gutter-md py-gutter-xs rounded-full font-label text-label-sm bg-brand-black text-brand-white">Toutes</button>
+            <button type="button" onclick="setCategoryPill('telephones', this)" class="cat-pill px-gutter-md py-gutter-xs rounded-full font-label text-label-sm bg-surface-container-low text-on-surface border border-outline-variant hover:border-on-surface">Téléphones</button>
+            <button type="button" onclick="setCategoryPill('informatique', this)" class="cat-pill px-gutter-md py-gutter-xs rounded-full font-label text-label-sm bg-surface-container-low text-on-surface border border-outline-variant hover:border-on-surface">Informatique</button>
+            <button type="button" onclick="setCategoryPill('automobile', this)" class="cat-pill px-gutter-md py-gutter-xs rounded-full font-label text-label-sm bg-surface-container-low text-on-surface border border-outline-variant hover:border-on-surface">Automobile</button>
+            <button type="button" onclick="setCategoryPill('friperie', this)" class="cat-pill px-gutter-md py-gutter-xs rounded-full font-label text-label-sm bg-surface-container-low text-on-surface border border-outline-variant hover:border-on-surface">Friperie</button>
+            <button type="button" onclick="setCategoryPill('electronique', this)" class="cat-pill px-gutter-md py-gutter-xs rounded-full font-label text-label-sm bg-surface-container-low text-on-surface border border-outline-variant hover:border-on-surface">Électronique</button>
+            <button type="button" onclick="setCategoryPill('maison', this)" class="cat-pill px-gutter-md py-gutter-xs rounded-full font-label text-label-sm bg-surface-container-low text-on-surface border border-outline-variant hover:border-on-surface">Maison</button>
+            <button type="button" onclick="setCategoryPill('import-export', this)" class="cat-pill px-gutter-md py-gutter-xs rounded-full font-label text-label-sm bg-surface-container-low text-on-surface border border-outline-variant hover:border-on-surface">Import-Export</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Grille principale : Filtres + Produits -->
+      <section class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin py-gutter-xl">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+          <!-- Panneau de filtres (gauche) -->
+          <aside id="filters-panel" class="hidden lg:block lg:col-span-3 bg-surface border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-lg">
+            <div class="flex items-center justify-between gap-gutter-sm border-b border-outline-variant pb-gutter-sm">
+              <h2 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Filtres</h2>
+              <button type="button" onclick="resetFilters()" class="font-label text-label-sm text-primary hover:underline">
+                Réinitialiser
+              </button>
+            </div>
+
+            <!-- Recherche par mot-clé -->
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="catalog-search" class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Mot-clé</label>
+              <input id="catalog-search" type="search" placeholder="Nom, marque, modèle..." oninput="applyFilters()" class="w-full bg-surface border border-outline-variant rounded px-gutter-sm py-gutter-xs font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-0">
+            </div>
+
+            <!-- Catégorie -->
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="filter-category" class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Catégorie</label>
+              <select id="filter-category" onchange="applyFilters()" class="form-select w-full bg-surface border border-outline-variant rounded px-gutter-sm py-gutter-xs font-body text-body-md text-on-surface focus:border-primary focus:ring-primary">
+                <option value="all">Toutes les catégories</option>
+                <option value="telephones">Téléphones &amp; accessoires</option>
+                <option value="informatique">Informatique</option>
+                <option value="automobile">Automobile &amp; motos</option>
+                <option value="friperie">Habillement &amp; friperie</option>
+                <option value="electronique">Électronique &amp; ménager</option>
+                <option value="maison">Maison &amp; équipements</option>
+                <option value="import-export">Services Import-Export</option>
+              </select>
+            </div>
+
+            <!-- Disponibilité -->
+            <fieldset class="flex flex-col gap-gutter-xs">
+              <legend class="font-label text-label-lg text-on-surface pb-gutter-xs" data-design-text-token="label-lg">Disponibilité</legend>
+              <label class="flex items-center gap-gutter-sm font-body text-body-md text-on-surface cursor-pointer">
+                <input type="checkbox" value="en-stock" onchange="applyFilters()" class="avail-check rounded-full border-outline text-primary focus:ring-primary">
+                <span>En stock</span>
+              </label>
+              <label class="flex items-center gap-gutter-sm font-body text-body-md text-on-surface cursor-pointer">
+                <input type="checkbox" value="sur-commande" onchange="applyFilters()" class="avail-check rounded-full border-outline text-primary focus:ring-primary">
+                <span>Sur commande</span>
+              </label>
+            </fieldset>
+
+            <!-- État -->
+            <fieldset class="flex flex-col gap-gutter-xs">
+              <legend class="font-label text-label-lg text-on-surface pb-gutter-xs" data-design-text-token="label-lg">État</legend>
+              <label class="flex items-center gap-gutter-sm font-body text-body-md text-on-surface cursor-pointer">
+                <input type="checkbox" value="neuf" onchange="applyFilters()" class="cond-check rounded-full border-outline text-primary focus:ring-primary">
+                <span>Neuf</span>
+              </label>
+              <label class="flex items-center gap-gutter-sm font-body text-body-md text-on-surface cursor-pointer">
+                <input type="checkbox" value="occasion" onchange="applyFilters()" class="cond-check rounded-full border-outline text-primary focus:ring-primary">
+                <span>Occasion</span>
+              </label>
+            </fieldset>
+
+            <!-- Prix maximum -->
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="filter-price" class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Budget maximum</label>
+              <select id="filter-price" onchange="applyFilters()" class="w-full bg-surface border border-outline-variant rounded px-gutter-sm py-gutter-xs font-body text-body-md text-on-surface focus:border-primary focus:ring-0">
+                <option value="all">Tous les prix</option>
+                <option value="100000">Moins de 100 000 FCFA</option>
+                <option value="350000">Moins de 350 000 FCFA</option>
+                <option value="500000">Moins de 500 000 FCFA</option>
+              </select>
+            </div>
+          </aside>
+
+          <!-- Zone résultats (droite) -->
+          <div class="lg:col-span-9 flex flex-col gap-gutter-lg">
+
+            <!-- Barre de tri et compteur -->
+            <div class="bg-surface border border-outline-variant rounded-md px-gutter-lg py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+              <p id="results-count" class="font-body text-body-md text-on-surface tabular-nums" data-design-text-token="body-md">
+                8 articles affichés sur 8
+              </p>
+              <div class="flex items-center gap-gutter-sm">
+                <label for="sort-select" class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Trier par</label>
+                <select id="sort-select" onchange="applyFilters()" class="bg-surface border border-outline-variant rounded px-gutter-sm py-gutter-xs font-label text-label-sm text-on-surface focus:border-primary focus:ring-0">
+                  <option value="newest">Nouveautés</option>
+                  <option value="price-asc">Prix croissant</option>
+                  <option value="price-desc">Prix décroissant</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Grille de cartes produits -->
+            <div id="catalog-grid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-gutter-lg items-stretch">
+
+              <!-- Item 1 -->
+              <article data-cat="telephones" data-avail="en-stock" data-cond="occasion" data-price="420000" data-order="1" data-title="iPhone 14 Pro 256 Go smartphone téléphone" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="catalog-item bg-surface border border-outline-variant rounded-md overflow-hidden flex flex-col justify-between h-full transition-colors duration-state-change hover:border-outline">
+                <a href="/details" class="flex flex-col gap-gutter-sm h-full">
+                  <div class="relative bg-surface-container-low aspect-[4/3] overflow-hidden">
+                  <img src="{% static 'images/iPhone14.png' %}" alt="iPhone 14 Pro 256 Go" class="w-full h-full object-cover">
+                    <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="absolute top-gutter-sm left-gutter-sm inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">
+                      <span data-design-text-token="label-sm">En stock</span>
+                    </span>
+                  </div>
+                  <div class="p-gutter-md flex flex-col gap-gutter-xs">
+                    <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Téléphones • Occasion</span>
+                    <h3 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">iPhone 14 Pro 256 Go</h3>
+                    <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Noir sidéral, batterie 92 %, débloqué tout opérateur.</p>
+                    <p class="font-headline text-title-lg text-on-surface tabular-nums pt-gutter-xs" data-design-text-token="title-lg">420 000 FCFA</p>
+                  </div>
+                </a>
+                <footer class="px-gutter-md pb-gutter-md pt-gutter-xs">
+                  <button type="button" onclick="addToCart('iPhone 14 Pro 256 Go')" class="w-full inline-flex items-center justify-center gap-gutter-sm bg-primary text-on-primary px-gutter-md py-gutter-sm rounded font-label text-label-lg transition-colors duration-state-change hover:bg-brand-black">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">add_shopping_cart</span>
+                    <span data-design-text-token="label-lg">Ajouter au panier</span>
+                  </button>
+                </footer>
+              </article>
+              </a>
+
+              <!-- Item 2 -->
+              <article data-cat="informatique" data-avail="en-stock" data-cond="neuf" data-price="385000" data-order="2" data-title="PC Portable Pro 14 i7 ordinateur informatique" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="catalog-item bg-surface border border-outline-variant rounded-md overflow-hidden flex flex-col justify-between h-full transition-colors duration-state-change hover:border-outline">
+                <div>
+                  <div class="relative bg-surface-container-low aspect-[4/3] overflow-hidden">
+                    <img src="{% static 'images/pcportablepro14.jpg' %}" alt="Dell Latitude 5430 Core i7" class="w-full h-full object-cover">                    <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="absolute top-gutter-sm left-gutter-sm inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">
+                      <span data-design-text-token="label-sm">En stock</span>
+                    </span>
+                  </div>
+                  <div class="p-gutter-md flex flex-col gap-gutter-xs">
+                    <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Informatique • Neuf</span>
+                    <h3 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">PC Portable Pro 14&#34; i7</h3>
+                    <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">16 Go RAM, SSD 512 Go NVMe, clavier rétroéclairé.</p>
+                    <p class="font-headline text-title-lg text-on-surface tabular-nums pt-gutter-xs" data-design-text-token="title-lg">385 000 FCFA</p>
+                  </div>
+                </div>
+                <footer class="px-gutter-md pb-gutter-md pt-gutter-xs">
+                  <button type="button" onclick="addToCart('PC Portable Pro 14 i7')" class="w-full inline-flex items-center justify-center gap-gutter-sm bg-primary text-on-primary px-gutter-md py-gutter-sm rounded font-label text-label-lg transition-colors duration-state-change hover:bg-brand-black">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">add_shopping_cart</span>
+                    <span data-design-text-token="label-lg">Ajouter au panier</span>
+                  </button>
+                </footer>
+              </article>
+
+              <!-- Item 3 -->
+              <article data-cat="electronique" data-avail="en-stock" data-cond="neuf" data-price="265000" data-order="3" data-title="Smart TV UHD 4K 55 pouces télévision électronique" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="catalog-item bg-surface border border-outline-variant rounded-md overflow-hidden flex flex-col justify-between h-full transition-colors duration-state-change hover:border-outline">
+                <div>
+                  <div class="relative bg-surface-container-low aspect-[4/3] overflow-hidden">
+                    <img src="{% static 'images/Smarttv.jpg' %}" alt="Smart TV UHD 4K 55 pouces" class="w-full h-full object-cover">
+                    <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="absolute top-gutter-sm left-gutter-sm inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">
+                      <span data-design-text-token="label-sm">En stock</span>
+                    </span>
+                  </div>
+                  <div class="p-gutter-md flex flex-col gap-gutter-xs">
+                    <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Électronique • Neuf</span>
+                    <h3 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Smart TV UHD 4K 55&#34;</h3>
+                    <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Écran sans bordures, Wi-Fi intégré, 3 ports HDMI.</p>
+                    <p class="font-headline text-title-lg text-on-surface tabular-nums pt-gutter-xs" data-design-text-token="title-lg">265 000 FCFA</p>
+                  </div>
+                </div>
+                <footer class="px-gutter-md pb-gutter-md pt-gutter-xs">
+                  <button type="button" onclick="addToCart('Smart TV UHD 4K 55')" class="w-full inline-flex items-center justify-center gap-gutter-sm bg-primary text-on-primary px-gutter-md py-gutter-sm rounded font-label text-label-lg transition-colors duration-state-change hover:bg-brand-black">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">add_shopping_cart</span>
+                    <span data-design-text-token="label-lg">Ajouter au panier</span>
+                  </button>
+                </footer>
+              </article>
+
+              <!-- Item 4 -->
+              <article data-cat="automobile" data-avail="sur-commande" data-cond="occasion" data-price="99999999" data-order="4" data-title="SUV Hybride 2021 voiture automobile véhicule" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="catalog-item bg-surface border border-outline-variant rounded-md overflow-hidden flex flex-col justify-between h-full transition-colors duration-state-change hover:border-outline">
+                <div>
+                  <div class="relative bg-surface-container-low aspect-[4/3] overflow-hidden">
+                    <img src="{% static 'images/suvhybride2021.jpg' %}" alt="SUV Hybride 2021" class="w-full h-full object-cover">
+                    <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="absolute top-gutter-sm left-gutter-sm inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">
+                      <span data-design-text-token="label-sm">Sur commande</span>
+                    </span>
+                  </div>
+                  <div class="p-gutter-md flex flex-col gap-gutter-xs">
+                    <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Automobile • Occasion</span>
+                    <h3 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">SUV Hybride 2021 — 48 000 km</h3>
+                    <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Boîte automatique, climatisation bizone, dossier complet.</p>
+                    <p class="font-headline text-title-md text-primary pt-gutter-xs" data-design-text-token="title-md">Prix sur demande</p>
+                  </div>
+                </div>
+                <footer class="px-gutter-md pb-gutter-md pt-gutter-xs">
+                  <button type="button" onclick="addToCart('SUV Hybride 2021')" class="w-full inline-flex items-center justify-center gap-gutter-sm bg-secondary text-on-secondary px-gutter-md py-gutter-sm rounded font-label text-label-lg transition-colors duration-state-change hover:bg-primary">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">request_quote</span>
+                    <span data-design-text-token="label-lg">Ajouter à la demande</span>
+                  </button>
+                </footer>
+              </article>
+
+              <!-- Item 5 -->
+              <article data-cat="electronique" data-avail="en-stock" data-cond="neuf" data-price="340000" data-order="5" data-title="Réfrigérateur Combiné Inox 420 L frigo électroménager" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="catalog-item bg-surface border border-outline-variant rounded-md overflow-hidden flex flex-col justify-between h-full transition-colors duration-state-change hover:border-outline">
+                <div>
+                  <div class="relative bg-surface-container-low aspect-[4/3] overflow-hidden">
+                    <img src="{% static 'images/refrigerateur.jpg' %}" alt="Réfrigérateur Combiné Inox 420 L" class="w-full h-full object-cover">
+                    <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="absolute top-gutter-sm left-gutter-sm inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">
+                      <span data-design-text-token="label-sm">En stock</span>
+                    </span>
+                  </div>
+                  <div class="p-gutter-md flex flex-col gap-gutter-xs">
+                    <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Électroménager • Neuf</span>
+                    <h3 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Réfrigérateur Combiné Inox 420 L</h3>
+                    <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Froid ventilé No-Frost, faible consommation énergétique.</p>
+                    <p class="font-headline text-title-lg text-on-surface tabular-nums pt-gutter-xs" data-design-text-token="title-lg">340 000 FCFA</p>
+                  </div>
+                </div>
+                <footer class="px-gutter-md pb-gutter-md pt-gutter-xs">
+                  <button type="button" onclick="addToCart('Réfrigérateur Combiné Inox 420 L')" class="w-full inline-flex items-center justify-center gap-gutter-sm bg-primary text-on-primary px-gutter-md py-gutter-sm rounded font-label text-label-lg transition-colors duration-state-change hover:bg-brand-black">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">add_shopping_cart</span>
+                    <span data-design-text-token="label-lg">Ajouter au panier</span>
+                  </button>
+                </footer>
+              </article>
+
+              <!-- Item 6 -->
+              <article data-cat="friperie" data-avail="en-stock" data-cond="occasion" data-price="95000" data-order="6" data-title="Ballot Vestes Jeans Triés 25 kg friperie habillement" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="catalog-item bg-surface border border-outline-variant rounded-md overflow-hidden flex flex-col justify-between h-full transition-colors duration-state-change hover:border-outline">
+                <div>
+                  <div class="relative bg-surface-container-low aspect-[4/3] overflow-hidden">
+                    <img src="{% static 'images/jeans.jpg' %}" alt="Ballot Vestes et Jeans Triés" class="w-full h-full object-cover">
+                    <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="absolute top-gutter-sm left-gutter-sm inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">
+                      <span data-design-text-token="label-sm">En stock</span>
+                    </span>
+                  </div>
+                  <div class="p-gutter-md flex flex-col gap-gutter-xs">
+                    <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Friperie • Premier choix</span>
+                    <h3 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Ballot Vestes &amp; Jeans Triés (25 kg)</h3>
+                    <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Qualité crème pour boutique, pièces contrôlées prêtes à la vente.</p>
+                    <p class="font-headline text-title-lg text-on-surface tabular-nums pt-gutter-xs" data-design-text-token="title-lg">95 000 FCFA</p>
+                  </div>
+                </div>
+                <footer class="px-gutter-md pb-gutter-md pt-gutter-xs">
+                  <button type="button" onclick="addToCart('Ballot Vestes &amp; Jeans Triés')" class="w-full inline-flex items-center justify-center gap-gutter-sm bg-primary text-on-primary px-gutter-md py-gutter-sm rounded font-label text-label-lg transition-colors duration-state-change hover:bg-brand-black">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">add_shopping_cart</span>
+                    <span data-design-text-token="label-lg">Ajouter au panier</span>
+                  </button>
+                </footer>
+              </article>
+
+              <!-- Item 7 -->
+              <article data-cat="maison" data-avail="en-stock" data-cond="neuf" data-price="78000" data-order="7" data-title="Machine Expresso Inox 15 Bars café maison équipement" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="catalog-item bg-surface border border-outline-variant rounded-md overflow-hidden flex flex-col justify-between h-full transition-colors duration-state-change hover:border-outline">
+                <div>
+                  <div class="relative bg-surface-container-low aspect-[4/3] overflow-hidden">
+                    <img src="{% static 'images/expresso.jpg' %}" alt="Machine Expresso Inox 15 Bars" class="w-full h-full object-cover">
+                    <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="absolute top-gutter-sm left-gutter-sm inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">
+                      <span data-design-text-token="label-sm">En stock</span>
+                    </span>
+                  </div>
+                  <div class="p-gutter-md flex flex-col gap-gutter-xs">
+                    <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Maison &amp; équipements • Neuf</span>
+                    <h3 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Machine Expresso Inox 15 Bars</h3>
+                    <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Buse vapeur, réservoir 1,5 L, idéale maison et bureau.</p>
+                    <p class="font-headline text-title-lg text-on-surface tabular-nums pt-gutter-xs" data-design-text-token="title-lg">78 000 FCFA</p>
+                  </div>
+                </div>
+                <footer class="px-gutter-md pb-gutter-md pt-gutter-xs">
+                  <button type="button" onclick="addToCart('Machine Expresso Inox 15 Bars')" class="w-full inline-flex items-center justify-center gap-gutter-sm bg-primary text-on-primary px-gutter-md py-gutter-sm rounded font-label text-label-lg transition-colors duration-state-change hover:bg-brand-black">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">add_shopping_cart</span>
+                    <span data-design-text-token="label-lg">Ajouter au panier</span>
+                  </button>
+                </footer>
+              </article>
+
+              <!-- Item 8 (Service Import-Export) -->
+              <article data-cat="import-export" data-avail="sur-commande" data-cond="neuf" data-price="99999999" data-order="8" data-title="Groupage Conteneur Import-Export service logistique fret" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="catalog-item bg-surface border border-outline-variant rounded-md overflow-hidden flex flex-col justify-between h-full transition-colors duration-state-change hover:border-outline">
+                <div>
+                  <div class="relative bg-surface-container-low aspect-[4/3] overflow-hidden">
+                    <img src="{% static 'images/Sourcing.jpg' %}" alt="Service Import-Export Groupage Conteneur" class="w-full h-full object-cover">
+                    <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="absolute top-gutter-sm left-gutter-sm inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">
+                      <span data-design-text-token="label-sm">Sur commande</span>
+                    </span>
+                  </div>
+                  <div class="p-gutter-md flex flex-col gap-gutter-xs">
+                    <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Service • Import-Export</span>
+                    <h3 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Sourcing &amp; Groupage Maritime</h3>
+                    <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Achat fournisseur, inspection et fret maritime ou aérien sur mesure.</p>
+                    <p class="font-headline text-title-md text-primary pt-gutter-xs" data-design-text-token="title-md">Devis sur demande</p>
+                  </div>
+                </div>
+                <footer class="px-gutter-md pb-gutter-md pt-gutter-xs">
+                  <button type="button" onclick="addToCart('Sourcing &amp; Groupage Maritime')" class="w-full inline-flex items-center justify-center gap-gutter-sm bg-secondary text-on-secondary px-gutter-md py-gutter-sm rounded font-label text-label-lg transition-colors duration-state-change hover:bg-primary">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">request_quote</span>
+                    <span data-design-text-token="label-lg">Demander un devis</span>
+                  </button>
+                </footer>
+              </article>
+
+            </div>
+
+            <!-- État vide lorsqu'aucun produit ne correspond -->
+            <div id="empty-state" class="hidden bg-surface border border-outline-variant rounded-md p-gutter-xl text-center flex flex-col items-center gap-gutter-md">
+              <span class="material-symbols-outlined text-display-lg text-on-surface-variant" aria-hidden="true">search_off</span>
+              <div class="flex flex-col gap-gutter-xs max-w-md">
+                <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Aucun article ne correspond</h2>
+                <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+                  Essayez d'élargir vos filtres ou réinitialisez la recherche pour afficher tout le catalogue D.Y.T COMPANY.
+                </p>
+              </div>
+              <button type="button" onclick="resetFilters()" class="inline-flex items-center gap-gutter-sm bg-primary text-on-primary px-gutter-lg py-gutter-sm rounded font-label text-label-lg hover:bg-brand-black transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Réinitialiser les filtres</span>
+              </button>
+            </div>
+
+            <!-- Pagination -->
+            <nav aria-label="Pagination du catalogue" class="flex items-center justify-center gap-gutter-xs pt-gutter-md">
+              <button type="button" disabled class="px-gutter-md py-gutter-xs rounded border border-outline-variant bg-surface text-on-surface-variant font-label text-label-sm cursor-not-allowed">
+                Précédent
+              </button>
+              <button type="button" aria-current="page" class="w-9 h-9 rounded bg-brand-black text-brand-white font-label text-label-sm tabular-nums">
+                1
+              </button>
+              <button type="button" class="w-9 h-9 rounded border border-outline-variant bg-surface text-on-surface font-label text-label-sm tabular-nums hover:bg-surface-container">
+                2
+              </button>
+              <button type="button" class="w-9 h-9 rounded border border-outline-variant bg-surface text-on-surface font-label text-label-sm tabular-nums hover:bg-surface-container">
+                3
+              </button>
+              <button type="button" class="px-gutter-md py-gutter-xs rounded border border-outline-variant bg-surface text-on-surface font-label text-label-sm hover:bg-surface-container">
+                Suivant
+              </button>
+            </nav>
+
+          </div>
+        </div>
+      </section>
+
+    </main>
+    <script src="{% static 'js/catalogue.js' %}"></script>
+{% endblock %}

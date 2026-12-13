@@ -1,0 +1,155 @@
+{% extends 'base.html'%}
+
+{% load static %}
+
+{% block BodyContent %}
+
+    <main id="top" class="flex-1 bg-surface-container-low">
+
+      <!-- En-tête Contact -->
+      <section id="contact" class="bg-surface border-b border-outline-variant">
+        <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin py-gutter-xl flex flex-col gap-gutter-sm">
+          <nav aria-label="Fil d'Ariane" class="flex items-center gap-gutter-xs font-label text-label-sm text-on-surface-variant">
+            <a href="#top" class="hover:text-on-surface">Accueil</a>
+            <span aria-hidden="true">/</span>
+            <span class="text-on-surface" data-design-text-token="label-sm">Contact</span>
+          </nav>
+
+          <h1 class="font-display text-headline-lg-mobile lg:text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">
+            Contactez D.Y.T COMPANY
+          </h1>
+          <p class="font-body text-body-lg text-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-lg">
+            Demandez un tarif « Prix sur demande », vérifiez la disponibilité d'un article ou lancez un projet d'import-export avec notre équipe.
+          </p>
+        </div>
+      </section>
+
+      <!-- Coordonnées + Formulaire -->
+      <section class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin py-gutter-xl">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+          <!-- Coordonnées directes -->
+          <div id="coordonnees" class="lg:col-span-5 flex flex-col gap-gutter-lg">
+            <div class="bg-surface border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+              <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Nos coordonnées</h2>
+
+              <div class="flex flex-col gap-gutter-md">
+                <div class="flex items-start gap-gutter-sm">
+                  <span class="material-symbols-outlined text-title-lg text-primary shrink-0" aria-hidden="true">chat</span>
+                  <div class="flex flex-col gap-gutter-xs">
+                    <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">WhatsApp &amp; Téléphone</span>
+                    <span class="font-headline text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">+225 00 00 00 00</span>
+                  </div>
+                </div>
+
+                <div class="flex items-start gap-gutter-sm">
+                  <span class="material-symbols-outlined text-title-lg text-primary shrink-0" aria-hidden="true">mail</span>
+                  <div class="flex flex-col gap-gutter-xs">
+                    <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">E-mail commercial</span>
+                    <span class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">contact@dyt-company.com</span>
+                  </div>
+                </div>
+
+                <div class="flex items-start gap-gutter-sm">
+                  <span class="material-symbols-outlined text-title-lg text-primary shrink-0" aria-hidden="true">location_on</span>
+                  <div class="flex flex-col gap-gutter-xs">
+                    <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Point de retrait &amp; accueil</span>
+                    <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Zone commerciale, Avenue principale</span>
+                  </div>
+                </div>
+
+                <div class="flex items-start gap-gutter-sm">
+                  <span class="material-symbols-outlined text-title-lg text-primary shrink-0" aria-hidden="true">schedule</span>
+                  <div class="flex flex-col gap-gutter-xs">
+                    <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Horaires d'ouverture</span>
+                    <span class="font-body text-body-md text-on-surface tabular-nums" data-design-text-token="body-md">Lundi – Samedi : 08h30 – 19h00</span>
+                  </div>
+                </div>
+              </div>
+
+              <a href="https://wa.me/0000000000" class="mt-gutter-xs inline-flex items-center justify-center gap-gutter-sm bg-primary text-on-primary px-gutter-lg py-gutter-sm rounded font-label text-label-lg hover:bg-brand-black transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat</span>
+                <span data-design-text-token="label-lg">Écrire directement sur WhatsApp</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Formulaire de contact -->
+          <div id="formulaire" class="lg:col-span-7 bg-surface border border-outline-variant rounded-md p-gutter-lg lg:p-gutter-xl flex flex-col gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-xs">
+              <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Envoyer une demande d'information</h2>
+              <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+                Précisez le produit ou le service recherché. Notre équipe vous répond sous 24 heures ouvrées.
+              </p>
+            </div>
+
+            <form onsubmit="event.preventDefault(); sendContactMessage();" class="flex flex-col gap-gutter-md">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                <div class="flex flex-col gap-gutter-xs">
+                  <label for="contact-name" class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Nom complet *</label>
+                  <input id="contact-name" type="text" required placeholder="Ex : Koffi Kouamé" class="w-full bg-surface border border-outline-variant rounded px-gutter-md py-gutter-xs font-body text-body-md text-on-surface focus:border-primary focus:ring-0">
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <label for="contact-phone" class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Téléphone / WhatsApp *</label>
+                  <input id="contact-phone" type="tel" required placeholder="+225 07 00 00 00 00" class="w-full bg-surface border border-outline-variant rounded px-gutter-md py-gutter-xs font-body text-body-md text-on-surface focus:border-primary focus:ring-0">
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                <div class="flex flex-col gap-gutter-xs">
+                  <label for="contact-email" class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Adresse e-mail</label>
+                  <input id="contact-email" type="email" placeholder="nom@exemple.com" class="w-full bg-surface border border-outline-variant rounded px-gutter-md py-gutter-xs font-body text-body-md text-on-surface focus:border-primary focus:ring-0">
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <label for="contact-subject" class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Objet de la demande</label>
+                  <select id="contact-subject" class="w-full bg-surface border border-outline-variant rounded px-gutter-md py-gutter-xs font-body text-body-md text-on-surface focus:border-primary focus:ring-0">
+                    <option value="produit">Information produit / Prix sur demande</option>
+                    <option value="import">Devis Import-Export</option>
+                    <option value="commande">Suivi d'une demande</option>
+                    <option value="autre">Autre demande</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="contact-message" class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Votre message *</label>
+                <textarea id="contact-message" rows="4" required placeholder="Indiquez le produit, la quantité souhaitée ou votre besoin d'importation..." class="w-full bg-surface border border-outline-variant rounded px-gutter-md py-gutter-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-0"></textarea>
+              </div>
+
+              <button type="submit" class="self-start inline-flex items-center gap-gutter-sm bg-primary text-on-primary px-gutter-xl py-gutter-sm rounded font-label text-label-lg hover:bg-brand-black transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">send</span>
+                <span data-design-text-token="label-lg">Envoyer le message</span>
+              </button>
+            </form>
+
+            <div id="contact-confirmation" class="hidden bg-success-container border border-success rounded p-gutter-md flex items-center gap-gutter-sm text-on-success-container">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">check_circle</span>
+              <p id="contact-confirmation-text" class="font-body text-body-md" data-design-text-token="body-md">
+                Votre message a bien été transmis à D.Y.T COMPANY.
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+    </main>
+
+
+  <script>
+    (function () {
+      
+
+      window.sendContactMessage = function () {
+        var name = (document.getElementById('contact-name').value || '').trim() || 'Client';
+        var box = document.getElementById('contact-confirmation');
+        var txt = document.getElementById('contact-confirmation-text');
+        if (box && txt) {
+          txt.textContent = 'Merci ' + name + ', votre demande a bien été enregistrée. Nous vous répondrons rapidement.';
+          box.classList.remove('hidden');
+        }
+      };
+    })();
+  </script>
+
+{% endblock %}

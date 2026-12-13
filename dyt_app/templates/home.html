@@ -1,0 +1,481 @@
+{% extends 'base.html'%}
+
+{% load static %}
+
+{% block BodyContent %}
+    
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+
+    <main id="top" class="flex-1">
+
+      <!-- 1. Bannière principale présentant D.Y.T COMPANY et ses activités -->
+      <section class="bg-surface-container-low border-b border-outline-variant">
+        <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin py-gutter-xl lg:py-section grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <div class="lg:col-span-6 flex flex-col gap-gutter-md">
+            <h1 class="font-display text-display-lg-mobile lg:text-display-lg text-on-surface text-balance" data-design-text-token="display-lg">
+              Vos équipements et marchandises en direct avec D.Y.T COMPANY
+            </h1>
+            <p class="font-body text-body-lg text-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-lg">
+              Téléphones, informatique, véhicules, friperie sélectionnée, électroménager et solutions d'import-export. Commandez simplement sans créer de compte et finalisez votre demande par WhatsApp ou e-mail.
+            </p>
+            <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-sm">
+              <!-- COMPONENT: button-primary -->
+              <a href="#populaires" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm bg-primary text-on-primary px-gutter-lg py-gutter-sm rounded font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-brand-black">
+                <span data-design-text-token="label-lg">Explorer le catalogue</span>
+              </a>
+              <!-- COMPONENT: button-tertiary -->
+              <a href="#contact-rapide" data-component-id="button-tertiary" data-component-type="button" data-component-variant="tertiary" class="inline-flex items-center justify-center gap-gutter-sm bg-surface text-on-surface border border-outline-variant px-gutter-lg py-gutter-sm rounded font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-surface-container">
+                <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">chat</span>
+                <span data-design-text-token="label-lg">Demander sur WhatsApp</span>
+              </a>
+            </div>
+          </div>
+          <div class="lg:col-span-6">
+            <div class="rounded-md overflow-hidden border border-outline-variant bg-surface">
+              <img src="{% static 'images/accueil.jpg' %}" alt="Sélection de produits électroniques et colis d'import-export D.Y.T COMPANY" class="w-full h-72 lg:h-96 object-cover">
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Accès rapide aux catégories principales -->
+      <section id="categories" class="bg-surface py-section">
+        <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin flex flex-col gap-gutter-lg">
+          <div class="flex flex-wrap items-end justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface" data-design-text-token="headline-lg">Catégories principales</h2>
+              <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Accédez directement aux familles de marchandises disponibles.</p>
+            </div>
+            <a href="#populaires" class="font-label text-label-lg text-primary hover:underline" data-design-text-token="label-lg">Tout voir →</a>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md items-stretch">
+            <!-- COMPONENT: card-interactive -->
+            <a href="#populaires" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-surface border border-outline-variant rounded-md p-gutter-md flex items-center gap-gutter-md h-full transition-colors duration-state-change ease-state-change hover:border-primary">
+              <div class="w-12 h-12 rounded bg-surface-container-low flex items-center justify-center text-on-surface shrink-0">
+                <span class="material-symbols-outlined text-headline-md" aria-hidden="true">smartphone</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Téléphones &amp; accessoires</h3>
+                <p class="font-body text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Smartphones, chargeurs, audio</p>
+              </div>
+            </a>
+
+            <a href="#populaires" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-surface border border-outline-variant rounded-md p-gutter-md flex items-center gap-gutter-md h-full transition-colors duration-state-change ease-state-change hover:border-primary">
+              <div class="w-12 h-12 rounded bg-surface-container-low flex items-center justify-center text-on-surface shrink-0">
+                <span class="material-symbols-outlined text-headline-md" aria-hidden="true">laptop_mac</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Informatique</h3>
+                <p class="font-body text-label-sm text-on-surface-variant" data-design-text-token="label-sm">PC portables, écrans, bureaux</p>
+              </div>
+            </a>
+
+            <a href="#nouveautes" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-surface border border-outline-variant rounded-md p-gutter-md flex items-center gap-gutter-md h-full transition-colors duration-state-change ease-state-change hover:border-primary">
+              <div class="w-12 h-12 rounded bg-surface-container-low flex items-center justify-center text-on-surface shrink-0">
+                <span class="material-symbols-outlined text-headline-md" aria-hidden="true">directions_car</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Automobile &amp; motos</h3>
+                <p class="font-body text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Berlines, SUV, deux-roues</p>
+              </div>
+            </a>
+
+            <a href="#nouveautes" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-surface border border-outline-variant rounded-md p-gutter-md flex items-center gap-gutter-md h-full transition-colors duration-state-change ease-state-change hover:border-primary">
+              <div class="w-12 h-12 rounded bg-surface-container-low flex items-center justify-center text-on-surface shrink-0">
+                <span class="material-symbols-outlined text-headline-md" aria-hidden="true">checkroom</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Habillement &amp; friperie</h3>
+                <p class="font-body text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Ballots triés et pièces choisies</p>
+              </div>
+            </a>
+
+            <a href="#populaires" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-surface border border-outline-variant rounded-md p-gutter-md flex items-center gap-gutter-md h-full transition-colors duration-state-change ease-state-change hover:border-primary">
+              <div class="w-12 h-12 rounded bg-surface-container-low flex items-center justify-center text-on-surface shrink-0">
+                <span class="material-symbols-outlined text-headline-md" aria-hidden="true">kitchen</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Électronique &amp; ménager</h3>
+                <p class="font-body text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Téléviseurs, froid, cuisine</p>
+              </div>
+            </a>
+
+            <a href="#nouveautes" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-surface border border-outline-variant rounded-md p-gutter-md flex items-center gap-gutter-md h-full transition-colors duration-state-change ease-state-change hover:border-primary">
+              <div class="w-12 h-12 rounded bg-surface-container-low flex items-center justify-center text-on-surface shrink-0">
+                <span class="material-symbols-outlined text-headline-md" aria-hidden="true">chair</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Maison &amp; équipements</h3>
+                <p class="font-body text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Mobilier, outillage, confort</p>
+              </div>
+            </a>
+
+            <a href="#promotions" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-surface border border-outline-variant rounded-md p-gutter-md flex items-center gap-gutter-md h-full transition-colors duration-state-change ease-state-change hover:border-primary">
+              <div class="w-12 h-12 rounded bg-surface-container-low flex items-center justify-center text-on-surface shrink-0">
+                <span class="material-symbols-outlined text-headline-md" aria-hidden="true">inventory_2</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Divers &amp; arrivages</h3>
+                <p class="font-body text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Lots spéciaux et demandes</p>
+              </div>
+            </a>
+
+            <a href="#import-export" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-brand-black text-inverse-on-surface border border-brand-black rounded-md p-gutter-md flex items-center gap-gutter-md h-full transition-colors duration-state-change ease-state-change hover:bg-primary hover:border-primary">
+              <div class="w-12 h-12 rounded bg-on-surface-variant flex items-center justify-center text-brand-white shrink-0">
+                <span class="material-symbols-outlined text-headline-md" aria-hidden="true">local_shipping</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 class="font-headline text-title-md text-brand-white" data-design-text-token="title-md">Import-Export</h3>
+                <p class="font-body text-label-sm text-surface-container" data-design-text-token="label-sm">Sourcing &amp; expédition</p>
+              </div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Produits populaires ou mis en avant -->
+      <section id="populaires" class="bg-surface-container-low py-section border-y border-outline-variant">
+        <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin flex flex-col gap-gutter-lg">
+          <div class="flex flex-wrap items-end justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface" data-design-text-token="headline-lg">Produits populaires</h2>
+              <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Les références les plus demandées cette semaine.</p>
+            </div>
+            <a href="#nouveautes" class="font-label text-label-lg text-primary hover:underline" data-design-text-token="label-lg">Voir tout le catalogue →</a>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg items-stretch">
+            <!-- Produit 1 -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface border border-outline-variant rounded-md overflow-hidden flex flex-col justify-between h-full transition-colors duration-state-change ease-state-change hover:border-outline">
+              <div>
+                <div class="relative bg-surface-container-low aspect-[4/3] overflow-hidden">
+                  <img src="{% static 'images/iPhone14.png' %}" alt="iPhone 14 Pro 256 Go" class="w-full h-full object-cover">
+                  <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="absolute top-gutter-sm left-gutter-sm inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">
+                    <span data-design-text-token="label-sm">En stock</span>
+                  </span>
+                </div>
+                <div class="p-gutter-md flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Téléphones • Occasion</span>
+                  <h3 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">iPhone 14 Pro 256 Go</h3>
+                  <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Noir sidéral, batterie 92 %, débloqué tout opérateur.</p>
+                  <p class="font-headline text-title-lg text-on-surface tabular-nums pt-gutter-xs" data-design-text-token="title-lg">420 000 FCFA</p>
+                </div>
+              </div>
+              <footer class="px-gutter-md pb-gutter-md pt-gutter-xs">
+                <button type="button" onclick="addToCart('iPhone 14 Pro 256 Go')" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-gutter-sm bg-primary text-on-primary px-gutter-md py-gutter-sm rounded font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-brand-black">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">add_shopping_cart</span>
+                  <span data-design-text-token="label-lg">Ajouter au panier</span>
+                </button>
+              </footer>
+            </article>
+
+            <!-- Produit 2 -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface border border-outline-variant rounded-md overflow-hidden flex flex-col justify-between h-full transition-colors duration-state-change ease-state-change hover:border-outline">
+              <div>
+                <div class="relative bg-surface-container-low aspect-[4/3] overflow-hidden">
+                  <img src="{% static 'images/pcportablepro14.jpg' %}" alt="Dell Latitude 5430 Core i7" class="w-full h-full object-cover">
+                  <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="absolute top-gutter-sm left-gutter-sm inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">
+                    <span data-design-text-token="label-sm">En stock</span>
+                  </span>
+                </div>
+                <div class="p-gutter-md flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Informatique • Neuf</span>
+                  <h3 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">PC Portable Pro 14&#34; i7</h3>
+                  <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">16 Go RAM, SSD 512 Go NVMe, clavier rétroéclairé.</p>
+                  <p class="font-headline text-title-lg text-on-surface tabular-nums pt-gutter-xs" data-design-text-token="title-lg">385 000 FCFA</p>
+                </div>
+              </div>
+              <footer class="px-gutter-md pb-gutter-md pt-gutter-xs">
+                <button type="button" onclick="addToCart('PC Portable Pro 14 i7')" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-gutter-sm bg-primary text-on-primary px-gutter-md py-gutter-sm rounded font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-brand-black">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">add_shopping_cart</span>
+                  <span data-design-text-token="label-lg">Ajouter au panier</span>
+                </button>
+              </footer>
+            </article>
+
+            <!-- Produit 3 -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface border border-outline-variant rounded-md overflow-hidden flex flex-col justify-between h-full transition-colors duration-state-change ease-state-change hover:border-outline">
+              <div>
+                <div class="relative bg-surface-container-low aspect-[4/3] overflow-hidden">
+                  <img src="{% static 'images/Smarttv.jpg' %}" alt="Smart TV 4K 55 pouces" class="w-full h-full object-cover">
+                  <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="absolute top-gutter-sm left-gutter-sm inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">
+                    <span data-design-text-token="label-sm">En stock</span>
+                  </span>
+                </div>
+                <div class="p-gutter-md flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Électronique • Neuf</span>
+                  <h3 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Smart TV UHD 4K 55&#34;</h3>
+                  <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Écran sans bordures, Wi-Fi intégré, 3 ports HDMI.</p>
+                  <p class="font-headline text-title-lg text-on-surface tabular-nums pt-gutter-xs" data-design-text-token="title-lg">265 000 FCFA</p>
+                </div>
+              </div>
+              <footer class="px-gutter-md pb-gutter-md pt-gutter-xs">
+                <button type="button" onclick="addToCart('Smart TV UHD 4K 55')" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-gutter-sm bg-primary text-on-primary px-gutter-md py-gutter-sm rounded font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-brand-black">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">add_shopping_cart</span>
+                  <span data-design-text-token="label-lg">Ajouter au panier</span>
+                </button>
+              </footer>
+            </article>
+
+            <!-- Produit 4 (Prix sur demande) -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface border border-outline-variant rounded-md overflow-hidden flex flex-col justify-between h-full transition-colors duration-state-change ease-state-change hover:border-outline">
+              <div>
+                <div class="relative bg-surface-container-low aspect-[4/3] overflow-hidden">
+                  <img src="{% static 'images/suvhybride2021.jpg' %}" alt="SUV Toyota RAV4 2021" class="w-full h-full object-cover">
+                  <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="absolute top-gutter-sm left-gutter-sm inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">
+                    <span data-design-text-token="label-sm">Sur commande</span>
+                  </span>
+                </div>
+                <div class="p-gutter-md flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Automobile • Occasion</span>
+                  <h3 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">SUV Hybride 2021 — 48 000 km</h3>
+                  <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Boîte automatique, climatisation bizone, dossier complet.</p>
+                  <p class="font-headline text-title-md text-primary pt-gutter-xs" data-design-text-token="title-md">Prix sur demande</p>
+                </div>
+              </div>
+              <footer class="px-gutter-md pb-gutter-md pt-gutter-xs">
+                <button type="button" onclick="addToCart('SUV Hybride 2021')" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="w-full inline-flex items-center justify-center gap-gutter-sm bg-secondary text-on-secondary px-gutter-md py-gutter-sm rounded font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-primary">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">request_quote</span>
+                  <span data-design-text-token="label-lg">Ajouter à la demande</span>
+                </button>
+              </footer>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Nouveautés -->
+      <section id="nouveautes" class="bg-surface py-section">
+        <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin flex flex-col gap-gutter-lg">
+          <div class="flex flex-wrap items-end justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface" data-design-text-token="headline-lg">Nouveautés</h2>
+              <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Derniers arrivages ajoutés au catalogue D.Y.T COMPANY.</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
+            <!-- Nouveauté 1 -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface border border-outline-variant rounded-md overflow-hidden flex flex-col justify-between h-full">
+              <div>
+                <div class="relative bg-surface-container-low aspect-[4/3] overflow-hidden">
+                  <img src="{% static 'images/refrigerateur.jpg' %}" alt="Réfrigérateur double porte Inox" class="w-full h-full object-cover">
+                </div>
+                <div class="p-gutter-md flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Électroménager • Neuf</span>
+                  <h3 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Réfrigérateur Combiné Inox 420 L</h3>
+                  <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Froid ventilé No-Frost, faible consommation énergétique.</p>
+                  <p class="font-headline text-title-lg text-on-surface tabular-nums pt-gutter-xs" data-design-text-token="title-lg">340 000 FCFA</p>
+                </div>
+              </div>
+              <footer class="px-gutter-md pb-gutter-md pt-gutter-xs">
+                <button type="button" onclick="addToCart('Réfrigérateur Combiné Inox 420 L')" class="w-full inline-flex items-center justify-center gap-gutter-sm bg-primary text-on-primary px-gutter-md py-gutter-sm rounded font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-brand-black">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">add_shopping_cart</span>
+                  <span data-design-text-token="label-lg">Ajouter au panier</span>
+                </button>
+              </footer>
+            </article>
+
+            <!-- Nouveauté 2 -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface border border-outline-variant rounded-md overflow-hidden flex flex-col justify-between h-full">
+              <div>
+                <div class="relative bg-surface-container-low aspect-[4/3] overflow-hidden">
+                  <img src="{% static 'images/Jeans.jpg' %}" alt="Lot friperie sélectionnée" class="w-full h-full object-cover">
+                </div>
+                <div class="p-gutter-md flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Habillement &amp; friperie • Premier choix</span>
+                  <h3 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Ballot Vestes &amp; Jeans Triés (25 kg)</h3>
+                  <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Qualité crème pour boutique, pièces contrôlées prêtes à la vente.</p>
+                  <p class="font-headline text-title-lg text-on-surface tabular-nums pt-gutter-xs" data-design-text-token="title-lg">95 000 FCFA</p>
+                </div>
+              </div>
+              <footer class="px-gutter-md pb-gutter-md pt-gutter-xs">
+                <button type="button" onclick="addToCart('Ballot Vestes &amp; Jeans Triés')" class="w-full inline-flex items-center justify-center gap-gutter-sm bg-primary text-on-primary px-gutter-md py-gutter-sm rounded font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-brand-black">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">add_shopping_cart</span>
+                  <span data-design-text-token="label-lg">Ajouter au panier</span>
+                </button>
+              </footer>
+            </article>
+
+            <!-- Nouveauté 3 -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface border border-outline-variant rounded-md overflow-hidden flex flex-col justify-between h-full">
+              <div>
+                <div class="relative bg-surface-container-low aspect-[4/3] overflow-hidden">
+                  <img src="{% static 'images/expresso.jpg' %}" alt="Machine expresso automatique" class="w-full h-full object-cover">
+                </div>
+                <div class="p-gutter-md flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Maison &amp; équipements • Neuf</span>
+                  <h3 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Machine Expresso Inox 15 Bars</h3>
+                  <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Buse vapeur, réservoir 1,5 L, idéale maison et bureau.</p>
+                  <p class="font-headline text-title-lg text-on-surface tabular-nums pt-gutter-xs" data-design-text-token="title-lg">78 000 FCFA</p>
+                </div>
+              </div>
+              <footer class="px-gutter-md pb-gutter-md pt-gutter-xs">
+                <button type="button" onclick="addToCart('Machine Expresso Inox 15 Bars')" class="w-full inline-flex items-center justify-center gap-gutter-sm bg-primary text-on-primary px-gutter-md py-gutter-sm rounded font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-brand-black">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">add_shopping_cart</span>
+                  <span data-design-text-token="label-lg">Ajouter au panier</span>
+                </button>
+              </footer>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Promotions -->
+      <section id="promotions" class="bg-primary-container py-section border-y border-outline-variant">
+        <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin flex flex-col gap-gutter-lg">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center gap-gutter-sm">
+                <span data-component-id="badge-promo" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-primary text-on-primary font-label text-label-sm">
+                  <span data-design-text-token="label-sm">Offres du moment</span>
+                </span>
+              </div>
+              <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-primary-container" data-design-text-token="headline-lg">Promotions en cours</h2>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+            <div class="bg-surface border border-outline-variant rounded-md p-gutter-lg flex flex-col sm:flex-row items-center gap-gutter-lg">
+              <img src="{% static 'images/accueil.jpg' %}" alt="Pack informatique promotion" class="w-full sm:w-40 h-32 object-cover rounded shrink-0">
+              <div class="flex flex-col gap-gutter-xs flex-1">
+                <span class="font-label text-label-sm text-primary" data-design-text-token="label-sm">-15 % jusqu'à fin de stock</span>
+                <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Pack Bureau Pro (PC i7 + Sacoche)</h3>
+                <div class="flex items-baseline gap-gutter-sm">
+                  <span class="font-headline text-title-lg text-primary tabular-nums" data-design-text-token="title-lg">349 000 FCFA</span>
+                  <span class="font-body text-body-md text-on-surface-variant line-through tabular-nums" data-design-text-token="body-md">410 000 FCFA</span>
+                </div>
+                <button type="button" onclick="addToCart('Pack Bureau Pro')" class="mt-gutter-xs self-start inline-flex items-center gap-gutter-sm bg-primary text-on-primary px-gutter-md py-gutter-xs rounded font-label text-label-lg hover:bg-brand-black transition-colors duration-state-change ease-state-change">
+                  <span data-design-text-token="label-lg">Ajouter au panier</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="bg-surface border border-outline-variant rounded-md p-gutter-lg flex flex-col sm:flex-row items-center gap-gutter-lg">
+              <img src="{% static 'images/Smarttv.jpg' %}" alt="Smart TV 55 pouces en promotion" class="w-full sm:w-40 h-32 object-cover rounded shrink-0">
+              <div class="flex flex-col gap-gutter-xs flex-1">
+                <span class="font-label text-label-sm text-primary" data-design-text-token="label-sm">Remise directe</span>
+                <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Smart TV 55&#34; + Support mural</h3>
+                <div class="flex items-baseline gap-gutter-sm">
+                  <span class="font-headline text-title-lg text-primary tabular-nums" data-design-text-token="title-lg">245 000 FCFA</span>
+                  <span class="font-body text-body-md text-on-surface-variant line-through tabular-nums" data-design-text-token="body-md">280 000 FCFA</span>
+                </div>
+                <button type="button" onclick="addToCart('Smart TV 55 + Support mural')" class="mt-gutter-xs self-start inline-flex items-center gap-gutter-sm bg-primary text-on-primary px-gutter-md py-gutter-xs rounded font-label text-label-lg hover:bg-brand-black transition-colors duration-state-change ease-state-change">
+                  <span data-design-text-token="label-lg">Ajouter au panier</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. Présentation des services d'import-export -->
+      <section id="import-export" class="bg-surface py-section">
+        <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <div class="lg:col-span-6">
+            <div class="rounded-md overflow-hidden border border-outline-variant">
+              <img src="{% static 'images/Sourcing.jpg' %}" alt="Conteneurs et logistique maritime D.Y.T COMPANY" class="w-full h-72 lg:h-80 object-cover">
+            </div>
+          </div>
+          <div class="lg:col-span-6 flex flex-col gap-gutter-md">
+            <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">Services d'import-export sur mesure</h2>
+            <p class="font-body text-body-lg text-on-surface-variant text-pretty" data-design-text-token="body-lg">
+              Au-delà de notre stock local, D.Y.T COMPANY accompagne les particuliers et les professionnels pour l'achat, le groupage et l'acheminement de marchandises depuis l'étranger : véhicules, lots informatiques, équipements industriels ou ballots de friperie.
+            </p>
+            <ul class="flex flex-col gap-gutter-sm font-body text-body-md text-on-surface">
+              <li class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-primary text-title-lg" aria-hidden="true">check_circle</span>
+                <span data-design-text-token="body-md">Recherche et vérification des fournisseurs</span>
+              </li>
+              <li class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-primary text-title-lg" aria-hidden="true">check_circle</span>
+                <span data-design-text-token="body-md">Fret maritime ou aérien et suivi transparent</span>
+              </li>
+              <li class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-primary text-title-lg" aria-hidden="true">check_circle</span>
+                <span data-design-text-token="body-md">Devis détaillé avant engagement</span>
+              </li>
+            </ul>
+            <div class="pt-gutter-xs">
+              <a href="#contact-rapide" class="inline-flex items-center gap-gutter-sm bg-secondary text-on-secondary px-gutter-lg py-gutter-sm rounded font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-primary">
+                <span data-design-text-token="label-lg">Demander un devis import-export</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. Arguments de confiance et avantages de l'entreprise -->
+      <section id="avantages" class="bg-surface-container-low py-section border-t border-outline-variant">
+        <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin flex flex-col gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs max-w-2xl">
+            <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface" data-design-text-token="headline-lg">Pourquoi choisir D.Y.T COMPANY</h2>
+            <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Un parcours d'achat clair, sans friction et sans paiement en ligne imposé.</p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter-md items-stretch">
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-sm h-full">
+              <span class="material-symbols-outlined text-headline-md text-primary" aria-hidden="true">verified</span>
+              <h3 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Produits contrôlés</h3>
+              <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Chaque article neuf ou d'occasion est vérifié avant sa mise en ligne.</p>
+            </article>
+
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-sm h-full">
+              <span class="material-symbols-outlined text-headline-md text-primary" aria-hidden="true">no_accounts</span>
+              <h3 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Panier sans compte</h3>
+              <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Ajoutez vos articles et transmettez votre demande sans inscription.</p>
+            </article>
+
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-sm h-full">
+              <span class="material-symbols-outlined text-headline-md text-primary" aria-hidden="true">chat</span>
+              <h3 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Échange direct WhatsApp</h3>
+              <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Votre panier est prérempli pour confirmer disponibilité et livraison.</p>
+            </article>
+
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-sm h-full">
+              <span class="material-symbols-outlined text-headline-md text-primary" aria-hidden="true">payments</span>
+              <h3 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Aucun paiement en ligne</h3>
+              <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">La demande de commande valide le récapitulatif avant règlement convenu.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. Contact rapide et appel à l'action WhatsApp -->
+      <section id="contact-rapide" class="bg-surface py-section">
+        <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin">
+          <div class="bg-brand-black text-inverse-on-surface rounded-lg p-gutter-xl lg:p-section flex flex-col lg:flex-row items-start lg:items-center justify-between gap-gutter-xl">
+            <div class="flex flex-col gap-gutter-sm max-w-2xl">
+              <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-brand-white text-balance" data-design-text-token="headline-lg">Besoin d'un tarif ou d'un produit précis ?</h2>
+              <p class="font-body text-body-lg text-surface-container text-pretty" data-design-text-token="body-lg">
+                Contactez notre équipe commerciale sur WhatsApp ou par e-mail pour vérifier un stock, obtenir un « Prix sur demande » ou lancer une commande d'importation.
+              </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-gutter-md shrink-0">
+              <a href="https://wa.me/0000000000" class="inline-flex items-center gap-gutter-sm bg-primary text-on-primary px-gutter-lg py-gutter-sm rounded font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-brand-red">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">chat</span>
+                <span data-design-text-token="label-lg">Écrire sur WhatsApp</span>
+              </a>
+              <a href="mailto:contact@dyt-company.com" class="inline-flex items-center gap-gutter-sm bg-brand-white text-brand-black px-gutter-lg py-gutter-sm rounded font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-surface-container">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">mail</span>
+                <span data-design-text-token="label-lg">Envoyer un e-mail</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+  
+
+</div>
+
+  <!-- Notification discrète d'ajout au panier -->
+  <div id="cart-toast" role="status" aria-live="polite" class="hidden fixed bottom-gutter-lg right-gutter-lg z-50 bg-brand-black text-brand-white px-gutter-lg py-gutter-sm rounded border border-on-surface-variant font-label text-label-lg">
+    Produit ajouté au panier.
+  </div>
+  
+{% endblock %}

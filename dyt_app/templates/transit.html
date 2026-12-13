@@ -1,0 +1,205 @@
+{% extends 'base.html'%}
+
+{% load static %}
+
+{% block BodyContent %}
+
+    <main id="top" class="flex-1 bg-surface">
+
+      <!-- En-tête Import-Export -->
+      <section id="import-export" class="bg-surface-container-low border-b border-outline-variant">
+        <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin py-gutter-xl lg:py-section flex flex-col gap-gutter-md">
+          <nav aria-label="Fil d'Ariane" class="flex items-center gap-gutter-xs font-label text-label-sm text-on-surface-variant">
+            <a href="#top" class="hover:text-on-surface">Accueil</a>
+            <span aria-hidden="true">/</span>
+            <span class="text-on-surface" data-design-text-token="label-sm">Import-Export</span>
+          </nav>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+            <div class="lg:col-span-6 flex flex-col gap-gutter-md">
+              <h1 class="font-display text-display-lg-mobile lg:text-display-lg text-on-surface text-balance" data-design-text-token="display-lg">
+                Services d'importation et d'exportation
+              </h1>
+              <p class="font-body text-body-lg text-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-lg">
+                D.Y.T COMPANY accompagne les particuliers, commerçants et entreprises pour le sourcing, l'achat groupé et l'acheminement maritime ou aérien de vos marchandises.
+              </p>
+              <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
+                <a href="#devis-import" class="inline-flex items-center gap-gutter-sm bg-primary text-on-primary px-gutter-lg py-gutter-sm rounded font-label text-label-lg hover:bg-brand-black transition-colors duration-state-change">
+                  <span data-design-text-token="label-lg">Demander un devis sur mesure</span>
+                </a>
+                <a href="https://wa.me/0000000000" class="inline-flex items-center gap-gutter-sm bg-surface text-on-surface border border-outline-variant px-gutter-lg py-gutter-sm rounded font-label text-label-lg hover:bg-surface-container transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">chat</span>
+                  <span data-design-text-token="label-lg">Parler à un conseiller</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="lg:col-span-6">
+              <div class="rounded-md overflow-hidden border border-outline-variant bg-surface">
+                <img src="{% static 'images/Sourcing.jpg' %}" alt="Conteneurs et fret maritime D.Y.T COMPANY" class="w-full h-72 lg:h-80 object-cover">
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4 Prestations clés -->
+      <section id="prestations" class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin py-section flex flex-col gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs max-w-2xl">
+          <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface" data-design-text-token="headline-lg">Nos solutions logistiques et commerciales</h2>
+          <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Des services adaptés aux achats unitaires comme aux approvisionnements en volume.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md items-stretch">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container-low border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-sm h-full">
+            <span class="material-symbols-outlined text-headline-md text-primary" aria-hidden="true">manage_search</span>
+            <h3 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Sourcing fournisseurs</h3>
+            <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Identification et vérification des vendeurs et lots avant tout engagement.</p>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container-low border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-sm h-full">
+            <span class="material-symbols-outlined text-headline-md text-primary" aria-hidden="true">directions_boat</span>
+            <h3 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Fret maritime &amp; groupage</h3>
+            <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Expédition économique en conteneur complet ou partagé pour gros volumes.</p>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container-low border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-sm h-full">
+            <span class="material-symbols-outlined text-headline-md text-primary" aria-hidden="true">flight_takeoff</span>
+            <h3 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Fret aérien express</h3>
+            <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Acheminement rapide pour téléphones, informatique et colis urgents.</p>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container-low border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-sm h-full">
+            <span class="material-symbols-outlined text-headline-md text-primary" aria-hidden="true">directions_car</span>
+            <h3 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Véhicules sur commande</h3>
+            <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Recherche personnalisée d'automobiles et motos selon votre budget.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Processus + Formulaire de devis -->
+      <section id="processus" class="bg-surface-container-low py-section border-t border-outline-variant">
+        <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+          <!-- Étapes du processus -->
+          <div class="lg:col-span-5 flex flex-col gap-gutter-md">
+            <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Déroulement d'une opération</h2>
+            <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Un suivi clair à chaque étape, sans paiement en ligne automatique.</p>
+
+            <div class="flex flex-col gap-gutter-sm pt-gutter-xs">
+              <div class="bg-surface border border-outline-variant rounded-md p-gutter-md flex items-start gap-gutter-sm">
+                <span class="material-symbols-outlined text-title-lg text-primary shrink-0" aria-hidden="true">edit_note</span>
+                <div class="flex flex-col gap-gutter-xs">
+                  <h3 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">1. Précisez votre besoin</h3>
+                  <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Indiquez le type de marchandise, la quantité et le délai souhaité.</p>
+                </div>
+              </div>
+
+              <div class="bg-surface border border-outline-variant rounded-md p-gutter-md flex items-start gap-gutter-sm">
+                <span class="material-symbols-outlined text-title-lg text-primary shrink-0" aria-hidden="true">request_quote</span>
+                <div class="flex flex-col gap-gutter-xs">
+                  <h3 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">2. Recevez un devis détaillé</h3>
+                  <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Tarif produit, frais de transport et estimation de livraison sous 24 h.</p>
+                </div>
+              </div>
+
+              <div class="bg-surface border border-outline-variant rounded-md p-gutter-md flex items-start gap-gutter-sm">
+                <span class="material-symbols-outlined text-title-lg text-primary shrink-0" aria-hidden="true">verified</span>
+                <div class="flex flex-col gap-gutter-xs">
+                  <h3 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">3. Expédition &amp; suivi</h3>
+                  <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Contrôle avant départ et points d'étape réguliers jusqu'à la remise.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Formulaire de demande de devis -->
+          <div id="devis-import" class="lg:col-span-7 bg-surface border border-outline-variant rounded-md p-gutter-lg lg:p-gutter-xl flex flex-col gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Demander un devis Import-Export</h2>
+              <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Transmettez votre demande directement à notre service logistique.</p>
+            </div>
+
+            <form onsubmit="event.preventDefault(); submitQuote();" class="flex flex-col gap-gutter-md">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                <div class="flex flex-col gap-gutter-xs">
+                  <label for="ie-name" class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Nom ou entreprise *</label>
+                  <input id="ie-name" type="text" required placeholder="Ex : Koffi Kouamé / Atelier Marcory" class="w-full bg-surface border border-outline-variant rounded px-gutter-md py-gutter-xs font-body text-body-md text-on-surface focus:border-primary focus:ring-0">
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <label for="ie-phone" class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Téléphone / WhatsApp *</label>
+                  <input id="ie-phone" type="tel" required placeholder="+225 07 00 00 00 00" class="w-full bg-surface border border-outline-variant rounded px-gutter-md py-gutter-xs font-body text-body-md text-on-surface focus:border-primary focus:ring-0">
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                <div class="flex flex-col gap-gutter-xs">
+                  <label for="ie-type" class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Famille de marchandises</label>
+                  <select id="ie-type" class="w-full bg-surface border border-outline-variant rounded px-gutter-md py-gutter-xs font-body text-body-md text-on-surface focus:border-primary focus:ring-0">
+                    <option value="telephones">Téléphones &amp; informatique</option>
+                    <option value="automobile">Automobile &amp; motos</option>
+                    <option value="friperie">Habillement &amp; friperie (ballots)</option>
+                    <option value="maison">Électroménager &amp; maison</option>
+                    <option value="autre">Autre marchandise</option>
+                  </select>
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <label for="ie-mode" class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Mode d'acheminement</label>
+                  <select id="ie-mode" class="w-full bg-surface border border-outline-variant rounded px-gutter-md py-gutter-xs font-body text-body-md text-on-surface focus:border-primary focus:ring-0">
+                    <option value="maritime">Fret maritime (groupage / conteneur)</option>
+                    <option value="aerien">Fret aérien express</option>
+                    <option value="conseil">À définir avec D.Y.T COMPANY</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="ie-details" class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Détails de la demande *</label>
+                <textarea id="ie-details" rows="4" required placeholder="Décrivez les produits, quantités, provenance souhaitée ou lien de référence..." class="w-full bg-surface border border-outline-variant rounded px-gutter-md py-gutter-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-0"></textarea>
+              </div>
+
+              <button type="submit" class="self-start inline-flex items-center gap-gutter-sm bg-primary text-on-primary px-gutter-xl py-gutter-sm rounded font-label text-label-lg hover:bg-brand-black transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">send</span>
+                <span data-design-text-token="label-lg">Envoyer la demande de devis</span>
+              </button>
+            </form>
+
+            <div id="ie-confirmation" class="hidden bg-success-container border border-success rounded p-gutter-md flex items-center gap-gutter-sm text-on-success-container">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">check_circle</span>
+              <p id="ie-confirmation-text" class="font-body text-body-md" data-design-text-token="body-md">
+                Votre demande de devis Import-Export a bien été enregistrée.
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+    </main>
+
+
+  <script>
+    (function () {
+      var menuToggle = document.getElementById('mobile-menu-toggle');
+      var mobileMenu = document.getElementById('mobile-menu');
+      if (menuToggle && mobileMenu) {
+        menuToggle.addEventListener('click', function () {
+          var isHidden = mobileMenu.classList.contains('hidden');
+          mobileMenu.classList.toggle('hidden');
+          menuToggle.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
+        });
+      }
+
+      window.submitQuote = function () {
+        var name = (document.getElementById('ie-name').value || '').trim() || 'Client';
+        var box = document.getElementById('ie-confirmation');
+        var txt = document.getElementById('ie-confirmation-text');
+        if (box && txt) {
+          txt.textContent = 'Merci ' + name + ', votre demande de devis Import-Export est enregistrée. Notre équipe vous contactera sous 24 h.';
+          box.classList.remove('hidden');
+        }
+      };
+    })();
+  </script>
+
+{% endblock %}

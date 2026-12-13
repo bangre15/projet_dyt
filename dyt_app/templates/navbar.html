@@ -1,0 +1,58 @@
+    {% load static %}
+    <!-- Header principal (Structure commune Phase 1) -->
+    <header class="sticky top-0 z-40 bg-brand-black text-inverse-on-surface border-b border-on-surface-variant">
+      <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin py-gutter-xs flex flex-wrap items-center justify-between gap-gutter-md">
+        <!-- Logo D.Y.T COMPANY -->
+        <a href="/accueil" class="flex items-center gap-gutter-sm shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-white">
+          <img src="{% static 'images/logo.png' %}" alt="Logo D.Y.T COMPANY" class="w-10 h-10 object-contain">
+          <div class="flex flex-col">
+            <span class="font-headline text-title-md text-brand-white leading-none" data-design-text-token="title-md">D.Y.T COMPANY</span>
+            <span class="font-label text-label-sm text-surface-container" data-design-text-token="label-sm">Commerce &amp; Import-Export</span>
+          </div>
+        </a>
+
+        <!-- Navigation Desktop -->
+        <nav aria-label="Navigation principale" class="hidden lg:flex items-center gap-gutter-lg">
+          <a href="/accueil" class="font-label text-label-lg text-brand-white border-b-2 border-brand-red pb-gutter-xs" data-design-text-token="label-lg">Accueil</a>
+          <a href="/catalogue" class="font-label text-label-lg text-surface-container hover:text-brand-white transition-colors duration-state-change ease-state-change pb-gutter-xs" data-design-text-token="label-lg">Catalogue</a>
+          <a href="/transit" class="font-label text-label-lg text-surface-container hover:text-brand-white transition-colors duration-state-change ease-state-change pb-gutter-xs" data-design-text-token="label-lg">Import-Export</a>
+          <a href="/aboutus" class="font-label text-label-lg text-surface-container hover:text-brand-white transition-colors duration-state-change ease-state-change pb-gutter-xs" data-design-text-token="label-lg">À propos</a>
+          <a href="/contact" class="font-label text-label-lg text-surface-container hover:text-brand-white transition-colors duration-state-change ease-state-change pb-gutter-xs" data-design-text-token="label-lg">Contact</a>
+        </nav>
+
+        <!-- Recherche + Panier (sans compte client) -->
+        <div class="flex items-center gap-gutter-sm flex-1 lg:flex-initial justify-end">
+          <!-- COMPONENT: searchbar-standard -->
+          <form data-component-id="searchbar-standard" data-component-type="searchbar" data-component-variant="standard" role="search" class="hidden md:flex items-center w-64 xl:w-72 bg-surface text-on-surface rounded overflow-hidden" onsubmit="event.preventDefault();">
+            <input id="header-search" type="search" aria-label="Rechercher un produit" placeholder="Téléphone, PC, véhicule..." class="w-full border-0 bg-transparent px-gutter-md py-gutter-xs font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:ring-0">
+            <button type="submit" aria-label="Lancer la recherche" class="inline-flex items-center justify-center px-gutter-sm py-gutter-xs bg-primary text-on-primary transition-colors duration-state-change ease-state-change hover:bg-brand-red">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">search</span>
+            </button>
+          </form>
+
+          <!-- Panier sans compte client -->
+          <a href="/shopping" aria-label="Accéder au panier" class="relative inline-flex items-center gap-gutter-xs bg-surface text-on-surface px-gutter-md py-gutter-xs rounded font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-surface-container-low">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">shopping_cart</span>
+            <span class="hidden sm:inline" data-design-text-token="label-lg">Panier</span>
+            <!-- COMPONENT: badge-numeric -->
+            <span id="cart-count-badge" data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" aria-hidden="true" class="inline-flex items-center justify-center min-w-[20px] h-5 px-gutter-xs rounded-full bg-primary text-on-primary font-label text-label-sm tabular-nums">
+              <span data-design-text-token="label-sm">2</span>
+            </span>
+          </a>
+
+          <!-- Bouton menu mobile -->
+          <button id="mobile-menu-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded bg-on-surface-variant text-brand-white">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Menu Mobile repliable -->
+      <div id="mobile-menu" class="hidden lg:hidden border-t border-on-surface-variant px-gutter-md py-gutter-md flex flex-col gap-gutter-sm bg-brand-black">
+        <a href="/accueil" class="font-label text-label-lg text-brand-white py-gutter-xs" data-design-text-token="label-lg">Accueil</a>
+        <a href="/catalogue" class="font-label text-label-lg text-surface-container py-gutter-xs" data-design-text-token="label-lg">Catalogue</a>
+        <a href="/transit" class="font-label text-label-lg text-surface-container py-gutter-xs" data-design-text-token="label-lg">Import-Export</a>
+        <a href="/aboutus" class="font-label text-label-lg text-surface-container py-gutter-xs" data-design-text-token="label-lg">À propos</a>
+        <a href="/contact" class="font-label text-label-lg text-surface-container py-gutter-xs" data-design-text-token="label-lg">Contact</a>
+      </div>
+    </header>
