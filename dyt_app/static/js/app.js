@@ -1,9 +1,9 @@
 (function () {
-  var cartCount = 2;
   var badge = document.getElementById('cart-count-badge');
   var toast = document.getElementById('cart-toast');
   var menuToggle = document.getElementById('mobile-menu-toggle');
   var mobileMenu = document.getElementById('mobile-menu');
+  var cartCount = 0;
 
   if (menuToggle && mobileMenu) {
     menuToggle.addEventListener('click', function () {
@@ -13,13 +13,21 @@
     });
   }
 
-  window.addToCart = function (productName) {
-    cartCount += 1;
+  window.setCartCount = function (count) {
+    cartCount = Math.max(0, Math.floor(Number(count) || 0));
     if (badge) {
-      badge.innerHTML = '<span data-design-text-token="label-sm">' + cartCount + '</span>';
+      badge.textContent = cartCount;
+      badge.style.display = cartCount === 0 ? 'none' : 'inline-flex';
     }
+  };
+
+  window.addToCart = function (productName, quantity) {
+    var amount = Math.max(1, Math.floor(Number(quantity) || 1));
+    window.setCartCount(cartCount + amount);
+
     if (toast) {
-      toast.textContent = productName + ' ajouté au panier (' + cartCount + ')';
+      var quantityLabel = amount > 1 ? ' × ' + amount : '';
+      toast.textContent = productName + quantityLabel + ' ajouté au panier (' + cartCount + ')';
       toast.classList.remove('hidden');
       clearTimeout(window._dytToastTimer);
       window._dytToastTimer = setTimeout(function () {
@@ -27,4 +35,14 @@
       }, 2600);
     }
   };
+
+  var cartRows = document.querySelectorAll('.cart-row');
+  if (cartRows.length) {
+    var itemCount = Array.from(cartRows).reduce(function (total, row) {
+      return total + (parseInt(row.getAttribute('data-qty'), 10) || 1);
+    }, 0);
+    window.setCartCount(itemCount);
+  } else {
+    window.setCartCount(0);
+  }
 })();

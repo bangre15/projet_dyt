@@ -225,17 +225,6 @@
 
   <script>
     (function () {
-      var menuToggle = document.getElementById('mobile-menu-toggle');
-      var mobileMenu = document.getElementById('mobile-menu');
-
-      if (menuToggle && mobileMenu) {
-        menuToggle.addEventListener('click', function () {
-          var isHidden = mobileMenu.classList.contains('hidden');
-          mobileMenu.classList.toggle('hidden');
-          menuToggle.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
-        });
-      }
-
       function formatFCFA(amount) {
         return amount.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' FCFA';
       }
@@ -261,8 +250,7 @@
           }
         });
 
-        var badge = document.getElementById('cart-count-badge');
-        if (badge) badge.innerHTML = '<span data-design-text-token="label-sm">' + totalItems + '</span>';
+        window.setCartCount(totalItems);
 
         document.getElementById('priced-count').textContent = pricedCount;
         document.getElementById('quote-count').textContent = quoteCount > 0 ? quoteCount + ' à chiffrer' : 'Aucun';
